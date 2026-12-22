@@ -128,3 +128,15 @@ test('server della PEC: anche gli IPv6 che portano a un IPv4 interno sono rifiut
   for (const ip of ['64:ff9b::a00:1', '2002:a00:1::1', '2001:0:4136:e378::1', '::ffff:10.0.0.1', '10.1.2.3']) assert.ok(ipPrivato(ip), ip);
   for (const ip of ['2a00:1450:4001::1', '8.8.8.8']) assert.ok(!ipPrivato(ip), ip);
 });
+
+test("PEC: l'errore di Aruba dice della password per programmi di posta; per un altro gestore la porta d'uscita si trova da sola", async () => {
+  await assert.rejects(pec.collegaPec({ gestore: 'aruba', email: PEC_ENTE, password: 'sbagliata' }, [1]), /password per programmi di posta/);
+  assert.ok(pec.GESTORI.aruba.domini.includes('certificazioneposta.it'));
+  const prima = pec.finti.trasporto;
+  pec.finti.trasporto = cfg => ({ verify: async () => { if (cfg.smtp.port !== 587) throw new Error('no'); } });
+  const dns = await import('node:dns/promises'), lookup = dns.default.lookup;
+  dns.default.lookup = async () => [{ address: '93.184.216.34', family: 4 }];
+  try { await pec.collegaPec({ gestore: 'altro', email: 'ufficio@pec.altro.example', imap_host: 'imap.altro.example', smtp_host: 'smtp.altro.example', password: 'giusta' }, [1]); }
+  finally { pec.finti.trasporto = prima; dns.default.lookup = lookup; }
+  assert.equal(g.collegamentiDi(1, 'pec').find(c => c.email === 'ufficio@pec.altro.example').dati.pec.smtp.port, 587);
+});

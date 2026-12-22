@@ -112,7 +112,7 @@ function Nuovo({ servizio, enti, altro }) {
 function NuovaPec({ enti, gestori, iniziale, altro, onFatto }) {
   const [apri, setApri] = useState(false);
   const [v, setV] = useState({ gestore: iniziale?.gestore || gestori[0]?.id || 'altro', email: iniziale?.email || '', utente: iniziale?.utente && iniziale.utente !== iniziale.email ? iniziale.utente : '',
-    password: '', imap_host: iniziale?.gestore === 'altro' ? iniziale.imap_host : '', smtp_host: iniziale?.gestore === 'altro' ? iniziale.smtp_host : '', smtp_porta: iniziale?.smtp_porta || 465 });
+    password: '', imap_host: iniziale?.gestore === 'altro' ? iniziale.imap_host : '', smtp_host: iniziale?.gestore === 'altro' ? iniziale.smtp_host : '' });
   const [scelti, setScelti] = useState(iniziale?.enti || (enti.length === 1 ? [enti[0].id] : []));
   const [errore, setErrore] = useState('');
   const [lavoro, setLavoro] = useState(false);
@@ -128,15 +128,17 @@ function NuovaPec({ enti, gestori, iniziale, altro, onFatto }) {
   }
   return (
     <form className="coll__modulo" onSubmit={salva}>
-      <Campo etichetta="Gestore"><select value={v.gestore} onChange={e => setV({ ...v, gestore: e.target.value })}>{gestori.map(g => <option key={g.id} value={g.id}>{g.nome}</option>)}<option value="altro">Altro gestore</option></select></Campo>
-      <Campo etichetta="Indirizzo PEC">{campo('email', { type: 'email', required: true, readOnly: Boolean(iniziale) })}</Campo>
+      <Campo etichetta="Indirizzo PEC">{campo('email', { type: 'email', required: true, readOnly: Boolean(iniziale), onChange: e => {
+        const email = e.target.value, dominio = email.split('@')[1]?.trim().toLowerCase(), noto = gestori.find(g => g.domini?.includes(dominio)); // il gestore si riconosce dall'indirizzo
+        setV({ ...v, email, ...(noto ? { gestore: noto.id } : {}) });
+      } })}</Campo>
+      <Campo etichetta="Gestore" aiuto="Chi ha comprato la PEC da un rivenditore di Aruba, per esempio certificazioneposta.it, sceglie Aruba."><select value={v.gestore} onChange={e => setV({ ...v, gestore: e.target.value })}>{gestori.map(g => <option key={g.id} value={g.id}>{g.nome}</option>)}<option value="altro">Altro gestore</option></select></Campo>
       <Campo etichetta="Nome utente" aiuto="Solo se il gestore ne dà uno diverso dall'indirizzo, per esempio Legalmail.">{campo('utente')}</Campo>
-      <Campo etichetta="Password della PEC" aiuto="Resta solo sul server e non si rivede.">{campo('password', { type: 'password', required: true, autoComplete: 'new-password' })}</Campo>
+      <Campo etichetta="Password della PEC" aiuto={[gestori.find(g => g.id === v.gestore)?.password, 'Resta solo sul server e non si rivede.'].filter(Boolean).join(' ')}>{campo('password', { type: 'password', required: true, autoComplete: 'new-password' })}</Campo>
       {v.gestore === 'altro' && <>
         <p className="campo__aiuto">I due server sono nell'email di attivazione della PEC o nell'assistenza del gestore. Si usano solo connessioni cifrate.</p>
-        <Campo etichetta="Server della posta in arrivo (IMAP)" aiuto="Porta 993">{campo('imap_host', { required: true, placeholder: 'imaps.gestore.it' })}</Campo>
-        <Campo etichetta="Server della posta in uscita (SMTP)">{campo('smtp_host', { required: true, placeholder: 'smtps.gestore.it' })}</Campo>
-        <Campo etichetta="Porta della posta in uscita"><select value={v.smtp_porta} onChange={e => setV({ ...v, smtp_porta: Number(e.target.value) })}><option value={465}>465</option><option value={587}>587</option></select></Campo></>}
+        <Campo etichetta="Server della posta in arrivo (IMAP)">{campo('imap_host', { required: true, placeholder: 'imaps.gestore.it' })}</Campo>
+        <Campo etichetta="Server della posta in uscita (SMTP)">{campo('smtp_host', { required: true, placeholder: 'smtps.gestore.it' })}</Campo></>}
       {!iniziale && <><p className="campo__etichetta">Quali organizzazioni useranno questa PEC?</p>
         <SceltaEnti enti={enti} scelti={scelti} cambia={setScelti} legenda="Organizzazioni che useranno la PEC" /></>}
       {errore && <p className="errore-campo" role="alert">{errore}</p>}

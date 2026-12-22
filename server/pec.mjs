@@ -12,8 +12,12 @@ import { ipPrivato } from './rete.mjs';
 
 // I gestori con i server verificati sulla loro documentazione (2026-12-22). Per gli altri: "altro", con i dati dell'email di attivazione.
 export const GESTORI = {
-  aruba: { nome: 'Aruba PEC', imap: { host: 'imaps.pec.aruba.it', port: 993 }, smtp: { host: 'smtps.pec.aruba.it', port: 465 } },
-  legalmail: { nome: 'Legalmail (InfoCert)', imap: { host: 'mbox.cert.legalmail.it', port: 993 }, smtp: { host: 'sendm.cert.legalmail.it', port: 465 } },
+  // domini: indirizzi che si riconoscono da soli (anche i rivenditori, es. certificazioneposta.it per Aruba); password: cosa serve se l'accesso non riesce.
+  aruba: { nome: 'Aruba PEC (anche dai rivenditori)', imap: { host: 'imaps.pec.aruba.it', port: 993 }, smtp: { host: 'smtps.pec.aruba.it', port: 465 },
+    domini: ['pec.it', 'arubapec.it', 'certificazioneposta.it', 'legpec.it', 'legpec.com', 'pec-pmi.it', 'pecprivati.it', 'pecplus.it', 'pec-comuni.it'],
+    password: "Se la PEC ha la verifica in due passaggi, serve la «password per programmi di posta»: si crea su account.aruba.it/pec, in Sicurezza. Nella webmail, in Impostazioni, IMAP e SMTP devono essere attivi." },
+  legalmail: { nome: 'Legalmail (InfoCert)', imap: { host: 'mbox.cert.legalmail.it', port: 993 }, smtp: { host: 'sendm.cert.legalmail.it', port: 465 },
+    domini: ['legalmail.it'], password: 'Il nome utente di Legalmail è spesso un codice, diverso dall\'indirizzo: è nell\'email di attivazione.' },
 };
 const errore = (stato, msg) => Object.assign(new Error(msg), { stato });
 const EMAIL = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
@@ -167,8 +171,14 @@ export async function collegaPec(b, orgs) {
   } else throw errore(400, 'Scegli il gestore della PEC');
   const client = clientDi(cfg, pass, ip.imap);
   try { await client.connect(); await client.logout(); }
-  catch (e) { throw errore(400, e.authenticationFailed ? 'Accesso alla PEC non riuscito: controlla indirizzo, nome utente e password' : `Il server della PEC (${cfg.imap.host}) non risponde: controlla i dati del gestore`); }
-  await trasportoDi(cfg, pass, ip.smtp).verify().catch(() => { throw errore(400, `La posta in uscita della PEC (${cfg.smtp.host}) non accetta l'accesso: controlla i dati del gestore`); });
+  catch (e) { throw errore(400, e.authenticationFailed ? 'Accesso alla PEC non riuscito: controlla indirizzo, nome utente e password.' + (GESTORI[cfg.gestore] ? ' ' + GESTORI[cfg.gestore].password : '') : `Il server della PEC (${cfg.imap.host}) non risponde: controlla i dati del gestore`); }
+  // Posta in uscita: per un altro gestore la porta si prova da sola, prima 465 poi 587.
+  let uscita = false;
+  for (const port of cfg.gestore === 'altro' && !b.smtp_porta ? [465, 587] : [cfg.smtp.port]) {
+    cfg.smtp = { ...cfg.smtp, port };
+    if ((uscita = await trasportoDi(cfg, pass, ip.smtp).verify().then(() => true, () => false))) break;
+  }
+  if (!uscita) throw errore(400, `La posta in uscita della PEC (${cfg.smtp.host}) non accetta l'accesso: controlla i dati del gestore`);
   for (const o of orgs) {
     esegui('INSERT OR IGNORE INTO collegamenti (org_id, servizio, email, dati) VALUES (?, ?, ?, ?)', o, 'pec', email, json({ pec: cfg }));
     const c = collegamentiTutti('pec').find(x => x.org_id === o && x.email === email);

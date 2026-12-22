@@ -33,7 +33,7 @@ function account(req, b) {
 
 r('GET', '/api/collegamenti', ({ req }) => {
   const enti = visibili(req);
-  return { configurato: configurato(), microsoft: configurato('microsoft'), redirect: redirect(), ai_posta: aiPostaAttiva(), enti, gestori_pec: Object.entries(GESTORI).map(([id, g]) => ({ id, nome: g.nome })),
+  return { configurato: configurato(), microsoft: configurato('microsoft'), redirect: redirect(), ai_posta: aiPostaAttiva(), enti, gestori_pec: Object.entries(GESTORI).map(([id, g]) => ({ id, nome: g.nome, domini: g.domini, password: g.password })),
     collegamenti: enti.flatMap(o => collegamentiDi(o.id)).map(c => ({ id: c.id, org_id: c.org_id, servizio: c.servizio, email: c.email, errore: c.errore, tutta: Boolean(c.dati.tutta), altro: Boolean(c.dati.altro), indirizzi: c.dati.indirizzi || [],
       pec: c.dati.pec ? { gestore: c.dati.pec.gestore, utente: c.dati.pec.utente, imap_host: c.dati.pec.imap.host, smtp_host: c.dati.pec.smtp.host, smtp_porta: c.dati.pec.smtp.port } : null })),
     canali: enti.flatMap(o => canaliDi(o.id)) };
