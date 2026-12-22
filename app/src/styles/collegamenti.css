@@ -255,3 +255,14 @@ dd .vista__apri { display: block; }
 .compositore__emoji button { width: 34px; height: 34px; border: 0; border-radius: var(--r-xs); background: none; font-size: 1.25rem; cursor: pointer; }
 .compositore__emoji button:hover { background: var(--hover); }
 @media (pointer: coarse) { .compositore__tasto { width: 38px; height: 38px; } .compositore__barra > span { border-right: 0; } .compositore__tinte button { width: 32px; height: 32px; } }
+
+/* Aiuto con il punto interrogativo: passandoci sopra, con la tastiera o con un clic */
+.aiuto { position: relative; display: inline-flex; font-size: var(--text-sm); font-weight: 400; }
+.aiuto__tasto { inline-size: 1.5rem; block-size: 1.5rem; border-radius: var(--r-pill); border: 1px solid var(--filetto-2); background: var(--carta); color: var(--inchiostro-2); font: inherit; font-weight: 600; line-height: 1; cursor: help; }
+.aiuto__tasto:hover, .aiuto--aperto .aiuto__tasto { border-color: var(--azione); color: var(--azione); }
+.aiuto__tasto:focus-visible { outline: 2px solid var(--azione); outline-offset: 2px; }
+.aiuto__testo { display: none; position: absolute; z-index: var(--z-tooltip); inset-block-start: calc(100% + var(--space-xs)); inset-inline-start: 0; inline-size: min(34rem, calc(100vw - 2 * var(--space-md))); padding: var(--space-md); gap: var(--space-xs); background: var(--carta); color: var(--inchiostro); border: 1px solid var(--filetto); border-radius: var(--r-md); box-shadow: var(--ombra); line-height: 1.5; text-wrap: pretty; letter-spacing: normal; text-align: start; }
+.aiuto__testo span { display: block; color: var(--inchiostro-2); }
+.aiuto__testo b, .aiuto__testo strong { color: var(--inchiostro); }
+.aiuto:hover .aiuto__testo, .aiuto:focus-within .aiuto__testo, .aiuto--aperto .aiuto__testo { display: grid; }
+@media (max-width: 40rem) { .aiuto__testo { position: fixed; inset: auto var(--space-sm) var(--space-sm); inline-size: auto; max-block-size: 75dvh; overflow-y: auto; } }

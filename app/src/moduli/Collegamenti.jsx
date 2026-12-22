@@ -109,6 +109,24 @@ function Nuovo({ servizio, enti, altro }) {
 }
 
 // La PEC si collega con indirizzo e password: si provano prima di salvarli. iniziale: per ricollegarla.
+// Il punto interrogativo accanto al titolo PEC: si apre passandoci sopra, con la tastiera o con un clic (sul telefono), Esc lo chiude.
+function AiutoPec() {
+  const [aperto, setAperto] = useState(false);
+  return (
+    <span className={'aiuto' + (aperto ? ' aiuto--aperto' : '')} onKeyDown={e => e.key === 'Escape' && setAperto(false)}>
+      <button type="button" className="aiuto__tasto" aria-label="Come si collega una PEC" aria-expanded={aperto} aria-controls="aiuto-pec" onClick={() => setAperto(!aperto)}>?</button>
+      <span className="aiuto__testo" id="aiuto-pec" role="note">
+        <strong>Come si collega una PEC</strong>
+        <span><b>Gestore.</b> Scrivi l'indirizzo: il gestore si riconosce da solo. Molti venditori di PEC, per esempio certificazioneposta.it, usano i server di Aruba: in quel caso scegli Aruba.</span>
+        <span><b>Password.</b> Di solito è quella della webmail. Con Aruba, se è attiva la verifica in due passaggi, serve una password a parte: su account.aruba.it/pec apri Sicurezza, «Password per programmi di posta», Attiva e Copia. Dura 6 mesi: quando scade, creane una nuova e ricollega la PEC qui.</span>
+        <span><b>Nome utente.</b> Lascialo vuoto se è l'indirizzo stesso. Legalmail usa spesso un codice; le caselle Aruba «multiutente» vogliono multiutente/indirizzo.</span>
+        <span><b>IMAP e SMTP.</b> Sono i due modi con cui un programma usa la casella: IMAP per leggere la posta, SMTP per inviarla. Devono essere attivi: nella webmail del gestore, in Impostazioni.</span>
+        <span><b>I numeri 993, 465 e 587.</b> Sono le «porte», come i numeri di sportello dello stesso server: 993 per leggere, 465 o 587 per inviare, sempre con collegamento cifrato. JazzGrant li prova da solo, non serve sceglierli.</span>
+        <span><b>Se non va.</b> Il messaggio di errore dice cosa controllare; per il resto risponde l'assistenza del gestore.</span>
+      </span>
+    </span>);
+}
+
 function NuovaPec({ enti, gestori, iniziale, altro, onFatto }) {
   const [apri, setApri] = useState(false);
   const [v, setV] = useState({ gestore: iniziale?.gestore || gestori[0]?.id || 'altro', email: iniziale?.email || '', utente: iniziale?.utente && iniziale.utente !== iniziale.email ? iniziale.utente : '',
@@ -236,7 +254,7 @@ export default function Collegamenti() {
             const proprie = id => account.filter(a => a.righe.length === 1 && a.righe[0].org_id === id).map(a => a.email);
             return (
               <section key={k} className="sezione" aria-labelledby={'coll-' + k}>
-                <h2 className="coll__titolo" id={'coll-' + k}><Marchio servizio={k} />{nome}</h2>
+                <h2 className="coll__titolo" id={'coll-' + k}><Marchio servizio={k} />{nome}{k === 'pec' && <AiutoPec />}</h2>
                 <p className="coll__testo">{testo}</p>
                 {account.length > 0 && <ul className="coll__elenco">{account.map(a => <Account key={a.email} a={a} enti={s.enti} proprie={proprie} onCambio={d.ricarica} gestori={s.gestori_pec} />)}</ul>}
                 {k === 'outlook' && !pronto && <p className="brain__nota">Per collegare Outlook serve un'app registrata su Microsoft: chi amministra la aggiunge in <Link a="/impostazioni?sezione=integrazioni">Integrazioni</Link>.</p>}
