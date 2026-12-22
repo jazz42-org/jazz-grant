@@ -1,0 +1,26 @@
+# JazzGrant in un comando: docker compose up -d, poi apri http://localhost:5190
+# Il codice per creare l'amministratore: docker compose logs jazzgrant
+# HTTPS senza aprire porte: metti CLOUDFLARE_TUNNEL_TOKEN in .env e usa docker compose --profile tunnel up -d
+services:
+  jazzgrant:
+    build: .
+    image: jazzgrant
+    restart: unless-stopped
+    ports: ["127.0.0.1:5190:5190"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      JG_URL: ${JG_URL:-http://localhost:5190}
+    volumes:
+      - jazzgrant-dati:/app/dati
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on: [jazzgrant]
+volumes:
+  jazzgrant-dati:

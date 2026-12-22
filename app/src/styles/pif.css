@@ -1,0 +1,38 @@
+/* PIF e logo dell'organizzazione. L'editor riusa le classi di progetti.css. */
+.pif { display: grid; gap: var(--space-md); }
+.pif__barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.pif__testo { min-height: 18rem; }
+.pif__lettura { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pif__pronti { display: grid; gap: var(--space-sm); }
+.pif__pronti h2, .pif__scrivi > summary { font-size: var(--text-lg); }
+.foglio.pif__attuale { display: grid; gap: var(--space-xs); border-color: var(--azione); }
+.pif__attuale h3 { font-size: var(--text-xl); }
+.pif__attuale .tag { vertical-align: middle; }
+.pif__pronti > h3 { margin-top: var(--space-md); }
+.pif__nome { font-weight: 500; overflow-wrap: anywhere; }
+.pif__pronti .tabella__meta { overflow-wrap: anywhere; }
+.pif__altri { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filetto); }
+.pif__altri li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-xs); padding: var(--space-sm) 0; border-bottom: 1px solid var(--filetto); }
+.pif__altri li > div { display: grid; gap: var(--space-2xs); }
+.pif__modulo { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: var(--space-sm); }
+.pif__modulo .testata__azioni { grid-column: 1 / -1; }
+.pif__scrivi { border-top: 1px solid var(--filetto); padding-top: var(--space-md); }
+.pif__scrivi > summary { cursor: pointer; font-weight: 600; }
+.pif__scrivi > * + * { margin-top: var(--space-md); }
+.pif__fonti { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); border-top: 1px solid var(--filetto); padding-top: var(--space-sm); }
+.pif__fonti h3 { font-size: var(--text-md); }
+.pif__fonti ul { margin: 0; padding-inline-start: var(--space-lg); display: grid; gap: var(--space-2xs); overflow-wrap: anywhere; }
+.pif__fonti code { font-size: var(--text-xs); color: var(--inchiostro-2); }
+
+/* Il fondo del logo non segue il tema: bianco per i loghi disegnati per la carta, blu per quelli bianchi */
+.logo { object-fit: contain; background: var(--su-blu); border-radius: var(--r-xs); }
+.logo--scuro { background: var(--blu-notte); }
+.logo--titolo { display: inline-block; width: auto; max-width: 120px; height: 1.6em; margin-right: var(--space-xs); padding: 2px; vertical-align: middle; }
+.spazio__nome .logo { display: inline-block; width: auto; max-width: 48px; height: 18px; margin-inline-end: var(--space-2xs); padding: 1px; vertical-align: -4px; }
+.loghi { display: grid; gap: var(--space-sm); justify-items: start; margin-bottom: var(--space-xl); }
+.loghi h2 { font-size: var(--text-lg); }
+.loghi__elenco { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-sm); width: 100%; margin: 0; padding: 0; }
+.loghi__elenco li { display: grid; gap: var(--space-2xs); align-content: start; padding: var(--space-xs); border: 1px solid var(--filetto); border-radius: var(--r-md); font-size: var(--text-sm); }
+.loghi__elenco li[data-scelto="true"] { border-color: var(--azione); box-shadow: 0 0 0 1px var(--azione); }
+.loghi__elenco .logo { width: 100%; height: 110px; padding: var(--space-xs); border: 1px solid var(--filetto); border-radius: var(--r-sm); }
+.loghi__nome { overflow-wrap: anywhere; font-weight: 500; }

@@ -1,0 +1,31 @@
+/* Accesso, primo amministratore, invito: la copertina di JAZZ 003 sulla cornice blu, il modulo su bianco. Utenti: pagina. */
+.accesso { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.accesso__copertina { display: grid; place-items: center; padding: var(--space-2xl); background-color: var(--cornice); background-image: var(--grana), var(--solchi-chiari); }
+.accesso__copertina img { width: min(100%, 460px); aspect-ratio: 1; object-fit: cover; border-radius: var(--r-xs); box-shadow: 0 24px 48px rgba(0, 0, 0, .35); }
+.accesso__foglio { align-self: center; justify-self: center; width: min(100%, 26rem); padding: var(--space-2xl) var(--space-lg); display: grid; gap: var(--space-sm); }
+.accesso__marchio { display: flex; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-md); font-size: var(--text-lg); font-weight: 700; }
+.accesso__marchio .catalogo { margin-left: auto; color: var(--inchiostro-2); }
+.accesso__disco { width: 40px; height: 40px; flex: none; }
+.accesso__sotto { color: var(--inchiostro-2); max-width: 52ch; }
+.accesso__modulo { display: grid; gap: var(--space-xs); margin-top: var(--space-sm); }
+.accesso__modulo input { width: 100%; }
+.accesso__modulo .btn, .accesso__foglio > .btn { margin-top: var(--space-xs); justify-self: start; }
+.accesso__dl { margin-top: var(--space-xs); }
+@media (max-width: 900px) {
+  .accesso { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .accesso__copertina { height: 160px; padding: 0; overflow: hidden; }
+  .accesso__copertina img { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; opacity: .75; }
+  .accesso__foglio { align-self: start; padding-top: var(--space-xl); }
+}
+
+
+.utenti-invito { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end; }
+.utenti-invito .campo__aiuto { display: none; }
+.utenti-link { display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap; margin-top: var(--space-sm); }
+.utenti-link input { flex: 1; min-width: min(100%, 24rem); font-family: var(--mono); font-size: var(--text-sm); }
+.utenti-spento td { color: var(--inchiostro-2); }
+.accesso__spunta { display: flex; align-items: center; gap: var(--space-xs); width: fit-content; font-size: var(--text-sm); cursor: pointer; }
+.accesso__modulo .accesso__spunta input { width: auto; }
+.accesso__altro { justify-self: start; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.accesso__lingua { justify-self: start; margin-top: var(--space-md); }
+.accesso__lingua select { font: inherit; font-size: var(--text-sm); }

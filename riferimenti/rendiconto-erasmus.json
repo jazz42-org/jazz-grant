@@ -1,0 +1,134 @@
+{
+  "programma": "Erasmus+",
+  "letto_il": "2026-12-18",
+  "nota": "Regole di rendicontazione per periodo e tipo di finanziamento. Ogni numero ha 'verificato' (true = letto sulla fonte indicata) e 'fonte'. Le date e le percentuali che contano sono sempre quelle della convenzione del singolo progetto: qui ci sono i valori tipici per calcolare le scadenze di partenza.",
+  "periodi": {
+    "2021-2027-an": {
+      "nome": "Erasmus+ 2021-2027, Agenzia nazionale",
+      "strumento": "Beneficiary Module",
+      "fonte": "https://wikis.ec.europa.eu/display/NAITDOC/Beneficiary+module"
+    },
+    "2021-2027-eacea": {
+      "nome": "Erasmus+ 2021-2027, EACEA",
+      "strumento": "Funding & Tenders Portal, Grant Management",
+      "nota": "Report periodici e finale con i deliverable caricati nel portale; i lump sum si pagano per work package completati.",
+      "fonte": "ricerca/dominio-erasmus.md, sezione 5.1 (non verificato sulla convenzione EACEA 2027)"
+    },
+    "2014-2020": {
+      "nome": "Erasmus+ 2014-2020",
+      "strumento": "Mobility Tool+",
+      "nota": "Mobility Tool+ è dismesso per i progetti nuovi; i progetti 2014-2020 sono chiusi ma restano soggetti a controlli. Non verificato se MT+ sia ancora consultabile: conservare in locale le esportazioni dei report.",
+      "fonte": "ricerca/dominio-erasmus.md, sezione 5.1"
+    }
+  },
+  "report": {
+    "finale": {
+      "giorni_dopo_fine": 60,
+      "verificato": true,
+      "fonte": "Agenzia nazionale olandese, 'Administrative points of attention KA2-2022 projects': 'deadline: 60 days after the end date of your project' (letto 2026-12-18); wiki NAITDOC, Final beneficiary report: contatore di 60 giorni",
+      "nota": "La data esatta è nella sezione Details del Beneficiary Module e nella convenzione."
+    },
+    "intermedio": {
+      "quando": "meta-progetto",
+      "obbligatorio": false,
+      "verificato": false,
+      "fonte": "Programme Guide, parte C 'What happens once your application is approved': 'Beneficiaries may be asked to submit a periodic report' (letto 2026-12-18). La data a metà progetto è una stima di JazzGrant.",
+      "nota": "Lo chiede l'Agenzia nazionale o la convenzione: la data proposta è a metà progetto e va confermata."
+    },
+    "pagamento_saldo": {
+      "giorni_dopo_report": 60,
+      "verificato": true,
+      "fonte": "Programme Guide, parte C 'What happens once your application is approved': 'the final payment will be issued within 60 calendar days of the receipt of the final report' (letto 2026-12-18)",
+      "nota": "Termine massimo dell'Agenzia, contato dalla ricezione del report finale."
+    }
+  },
+  "pagamenti": {
+    "prefinanziamento_primo_giorni": 30,
+    "ulteriore_prefinanziamento_soglia_percento": 70,
+    "percentuali": null,
+    "verificato": true,
+    "fonte": "Programme Guide, parte C 'What happens once your application is approved': primo prefinanziamento entro 30 giorni dalla firma; ulteriore prefinanziamento quando è usato almeno il 70% del precedente; 'Under some Actions … 100% of the grant … through the pre-financings' (letto 2026-12-18)",
+    "nota": "Le percentuali di prefinanziamento e saldo cambiano per azione, durata e rischio: si leggono nella convenzione (Data Sheet). JazzGrant non le stima, chiede l'importo ricevuto."
+  },
+  "conservazione": {
+    "anni": 5,
+    "anni_sotto_soglia": 3,
+    "soglia_euro": 60000,
+    "da": "pagamento del saldo",
+    "verificato": true,
+    "fonte": "Programme Guide, parte C 'Other important provisions': controlli 'at any time up to five years … for up to three years for grants not exceeding EUR 60 000, after final payment' (letto 2026-12-18)"
+  },
+  "finanziamenti": {
+    "lump-sum": {
+      "azioni": ["KA210", "KA220", "KA2 EACEA"],
+      "come_si_paga": "Il report finale descrive ogni work package con prove quantitative e qualitative; il pagamento dipende dalla qualità e completezza, non dai costi reali.",
+      "costi_reali": false,
+      "riduzioni": {
+        "KA210": {
+          "punteggio_su": 100,
+          "scala": [{ "da": 60, "pagato": 100 }, { "da": 45, "pagato": 90 }, { "da": 30, "pagato": 70 }, { "da": 10, "pagato": 30 }, { "da": 0, "pagato": 0 }],
+          "verificato": true,
+          "fonte": "Commissione europea, Handbook on the lump sum funding model, KA2 Call 2026, sezione Small-scale partnerships (versione UHR, letto 2026-12-18)"
+        },
+        "KA220": {
+          "punteggio_su": 100,
+          "per_work_package": true,
+          "gestione_max_percento": 20,
+          "scala": [{ "da": 70, "pagato": 100 }, { "da": 55, "pagato": 90 }, { "da": 40, "pagato": 60 }, { "da": 10, "pagato": 30 }, { "da": 0, "pagato": 0 }],
+          "verificato": true,
+          "fonte": "Commissione europea, Handbook on the lump sum funding model, KA2 Call 2026, sezione Cooperation partnerships (letto 2026-12-18): media pesata dei WP, riduzione sul progetto sotto 70 o sul singolo WP sotto 70"
+        }
+      },
+      "prove": {
+        "testo": "Non serve provare le spese, ma la realizzazione: verbali e agende delle riunioni, fogli firme, materiali formativi, pubblicazioni e risultati, foto e video degli eventi, registrazioni degli incontri online, indicatori d'impatto.",
+        "verificato": true,
+        "fonte": "Handbook on the lump sum funding model, KA2 Call 2026, sezione Checks and audits (letto 2026-12-18)"
+      },
+      "prp": {
+        "testo": "I risultati si caricano sulla Erasmus+ Project Results Platform dal Beneficiary Module come parte del report finale.",
+        "verificato": true,
+        "fonte": "Handbook on the lump sum funding model, KA2 Call 2026, sezione Final report (letto 2026-12-18)"
+      }
+    },
+    "unit-cost": {
+      "azioni": ["KA122", "KA152", "KA154"],
+      "come_si_paga": "Il totale ammissibile si ricalcola dalle mobilità realizzate: viaggio per fascia di distanza, supporto individuale per giorni e paese, supporto organizzativo e inclusione per partecipante; i costi eccezionali sono costi reali.",
+      "costi_reali": true,
+      "distance_calculator": "https://erasmus-plus.ec.europa.eu/resources-and-tools/distance-calculator",
+      "prove": {
+        "testo": "Attestato di partecipazione con date e firma dell'ente ospitante, Europass Mobility o Youthpass; per il viaggio verde e i giorni extra i titoli di viaggio; per l'inclusione la documentazione delle minori opportunità, conservata dall'ente; per i costi eccezionali fatture e quietanze.",
+        "verificato": false,
+        "fonte": "ricerca/dominio-erasmus.md, sezione 5.3 (prassi, non verificato voce per voce sulla convenzione)"
+      }
+    }
+  },
+  "tipi_prova": [
+    { "chiave": "convenzione", "nome": "Convenzione o accordo firmato" },
+    { "chiave": "verbale", "nome": "Verbale o agenda di riunione" },
+    { "chiave": "firme", "nome": "Foglio firme o attestato di presenza" },
+    { "chiave": "deliverable", "nome": "Deliverable o risultato prodotto" },
+    { "chiave": "diffusione", "nome": "Prova di diffusione (post, newsletter, articolo, statistiche)" },
+    { "chiave": "foto", "nome": "Foto o video dell'evento" },
+    { "chiave": "questionario", "nome": "Questionario o valutazione" },
+    { "chiave": "viaggio", "nome": "Titolo di viaggio o carta d'imbarco" },
+    { "chiave": "attestato", "nome": "Europass, Youthpass o certificato di mobilità" },
+    { "chiave": "fattura", "nome": "Fattura, ricevuta o quietanza" },
+    { "chiave": "report", "nome": "Report inviato o lettera di esito" },
+    { "chiave": "altro", "nome": "Altro" }
+  ],
+  "checklist": [
+    { "chiave": "convenzione", "testo": "Convenzione di sovvenzione firmata, emendamenti e mandati dei partner", "tipi": ["convenzione"], "per": ["lump-sum", "unit-cost"] },
+    { "chiave": "accordi-partner", "testo": "Accordi tra coordinatore e partner con la ripartizione per work package", "tipi": ["convenzione"], "per": ["lump-sum"] },
+    { "chiave": "mobilita", "testo": "Per ogni mobilità: programma delle attività, attestato di presenza con date, Europass o Youthpass, assicurazione", "tipi": ["attestato", "firme"], "per": ["unit-cost"] },
+    { "chiave": "viaggio-verde", "testo": "Titoli di viaggio per il viaggio verde e i giorni extra", "tipi": ["viaggio"], "per": ["unit-cost"] },
+    { "chiave": "wp", "testo": "Per ogni work package: deliverable, verbali, fogli firme, prove di diffusione", "tipi": ["deliverable", "verbale", "firme", "diffusione"], "per": ["lump-sum"] },
+    { "chiave": "prp", "testo": "Risultati caricati sulla Project Results Platform", "tipi": ["deliverable"], "per": ["lump-sum", "unit-cost"] },
+    { "chiave": "inclusione", "testo": "Documentazione delle minori opportunità, conservata dall'ente fuori dai file condivisi", "tipi": [], "per": ["unit-cost", "lump-sum"] },
+    { "chiave": "costi-eccezionali", "testo": "Costi eccezionali: fatture, quietanze, preventivi", "tipi": ["fattura"], "per": ["unit-cost"] },
+    { "chiave": "contabilita", "testo": "Contabilità: incassi UE tracciati, prefinanziamento e saldo, trasferimenti ai partner", "tipi": ["fattura"], "per": ["lump-sum", "unit-cost"] },
+    { "chiave": "visibilita", "testo": "Emblema UE e dicitura \"Finanziato dall'Unione europea\" su materiali e siti", "tipi": ["diffusione", "foto"], "per": ["lump-sum", "unit-cost"] },
+    { "chiave": "report", "testo": "Report intermedi e finali inviati, lettere di esito dell'Agenzia", "tipi": ["report"], "per": ["lump-sum", "unit-cost"] },
+    { "chiave": "modifiche", "testo": "Registro delle modifiche: sostituzione partner, proroghe", "tipi": [], "per": ["lump-sum", "unit-cost"] }
+  ],
+  "fonte_checklist": "ricerca/dominio-erasmus.md, sezione 5.4 (checklist di prassi, non un elenco ufficiale)"
+}

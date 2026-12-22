@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JazzGrant</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Bandi, partner, scadenze, candidature e rendiconti di un'organizzazione in un solo posto.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#13284a">
+  <!-- Tema: chiaro di default, scuro a scelta (jazz-tema, condivisa dalle app Jazz), anche ?tema=scuro -->
+  <script>var ok = ['chiaro','scuro','sistema'], u = new URLSearchParams(location.search).get('tema'), t = ok.indexOf(u) >= 0 ? u : (ok.indexOf(localStorage.getItem('jazz-tema')) >= 0 ? localStorage.getItem('jazz-tema') : 'chiaro'); document.documentElement.dataset.tema = t === 'sistema' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro') : t;</script>
+</head>
+<body>
+  <div id="radice"></div>
+  <noscript><p style="padding:24px">JazzGrant ha bisogno di JavaScript attivo.</p></noscript>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

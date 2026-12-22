@@ -1,0 +1,45 @@
+/* Scadenze: calendario mese per mese, elenco, feed ICS */
+.scad-nuova { margin-bottom: var(--space-lg); }
+.scad-nuova h2, .scad-feed h2 { font-size: var(--text-section); margin-bottom: var(--space-md); }
+
+.cal__nav { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); flex-wrap: wrap; }
+.cal__mese { font-size: var(--text-section); min-width: 10ch; text-align: center; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--filetto); border-left: 1px solid var(--filetto); }
+.cal__intestazione { padding: var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--inchiostro-2); border-right: 1px solid var(--filetto); border-bottom: 1px solid var(--filetto); }
+.cal__giorno { min-height: 7.5rem; padding: var(--space-xs); display: flex; flex-direction: column; gap: var(--space-2xs); border-right: 1px solid var(--filetto); border-bottom: 1px solid var(--filetto); background: var(--bianco); min-width: 0; }
+.cal__giorno--fuori { background: var(--hover); }
+.cal__giorno--oggi { box-shadow: inset 0 0 0 2px var(--azione); }
+.cal__numero { font-family: var(--mono); font-size: var(--text-sm); color: var(--inchiostro-2); }
+.cal__giorno--oggi .cal__numero { color: var(--link); font-weight: 500; }
+.cal__voce { display: grid; gap: var(--space-3xs); padding-left: var(--space-2xs); border-left: 3px solid var(--filetto-2); min-width: 0; }
+.cal__voce .etichetta { justify-self: start; max-width: 100%; overflow: hidden; }
+.cal__titolo { font-size: var(--text-xs); line-height: 1.35; overflow-wrap: anywhere; }
+.cal__voce--candidatura { border-left-color: var(--azione); }
+.cal__voce--esito { border-left-color: var(--inchiostro-2); }
+.cal__voce--avvio { border-left-color: var(--blu-filo); }
+.cal__voce--report-intermedio, .cal__voce--report-finale { border-left-color: var(--inchiostro-3); }
+.cal__voce--pagamento { border-left-color: var(--su-tinta); }
+.cal__voce--fatta { opacity: 0.6; }
+.cal__voce--fatta .cal__titolo { text-decoration: line-through; }
+
+.scad--fatta td { color: var(--inchiostro-2); }
+.scad__spunta:focus-visible { outline: 2px solid var(--azione); outline-offset: 2px; }
+
+.scad-feed { margin-top: var(--space-xl); display: grid; gap: var(--space-sm); }
+.scad-feed input[readonly] { font-family: var(--mono); font-size: var(--text-sm); width: 100%; }
+.scad-feed summary { cursor: pointer; font-weight: 500; width: fit-content; }
+.scad-feed summary:focus-visible { outline: 2px solid var(--azione); outline-offset: 2px; }
+.scad-feed__azioni { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+.scad-feed__modi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--gap-columns); margin-top: var(--space-md); }
+.scad-feed__modi h3 { font-size: var(--text-title); margin-bottom: var(--space-xs); }
+.scad-feed__modi ol { padding-left: 1.2em; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); }
+.scad-feed__nota { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--inchiostro-2); max-width: 60ch; }
+
+@media (max-width: 60rem) {
+  .cal__giorno { min-height: 5rem; padding: var(--space-2xs); }
+  .cal__voce .etichetta { display: none; }
+}
+.cal__prossima { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin: calc(-1 * var(--space-xs)) 0 var(--space-sm); font-size: var(--text-sm); color: var(--inchiostro-2); }
+.cal__voce--google { border-left-style: dashed; color: var(--inchiostro-2); text-decoration: none; }
+.cal__voce--google:hover .cal__titolo { text-decoration: underline; }
+.cal__voce--google:focus-visible { outline: 2px solid var(--azione); outline-offset: 1px; }

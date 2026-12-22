@@ -1,0 +1,29 @@
+{
+  "name": "jazzgrant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Strumento open source per europrogettazione, bandi e finanza agevolata con AI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "build": "vite build",
+    "start": "node server/index.mjs --produzione",
+    "test": "node --test \"server/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@firecrawl/anydoc": "^0.2.5",
+    "imapflow": "^2.15.1",
+    "mailparser": "^3.15.8",
+    "nodemailer": "^10.6.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}

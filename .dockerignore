@@ -1,0 +1,11 @@
+node_modules
+dati
+.env
+app/dist
+.git
+.hallmark
+*.log
+**/__pycache__
+.env.*
+!.env.example
+docs

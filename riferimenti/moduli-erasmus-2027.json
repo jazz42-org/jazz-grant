@@ -1,0 +1,227 @@
+{
+  "programma": "Erasmus+",
+  "anno": 2027,
+  "letto_il": "2026-12-18",
+  "nota": "Criteri, soglie, durate, lump sum e unit cost letti sulle pagine web della Guida al programma (part-b) il 2026-12-18; le pagine KA210 e KA220 riportano i Call ID 2027. La struttura delle sezioni e i limiti di caratteri del modulo web (Erasmus+ and ESC Platform) NON sono verificati campo per campo: le sezioni sono ricalcate sui criteri di aggiudicazione, i limiti si impostano a mano nel progetto.",
+  "distance_calculator": "https://erasmus-plus.ec.europa.eu/resources-and-tools/distance-calculator",
+  "fasce_viaggio": {
+    "verificato": "Guida 2027 web, youth-exchanges, youth-participation e adult-learners-and-staff, stessa tabella (2026-12-18)",
+    "nota": "Euro a persona, andata e ritorno. Sotto i 10 km nessun contributo di viaggio. 'verde' = viaggio a basse emissioni.",
+    "fasce": [
+      { "da": 10, "a": 99, "verde": 56, "non_verde": 28 },
+      { "da": 100, "a": 499, "verde": 285, "non_verde": 211 },
+      { "da": 500, "a": 1999, "verde": 417, "non_verde": 309 },
+      { "da": 2000, "a": 2999, "verde": 535, "non_verde": 395 },
+      { "da": 3000, "a": 3999, "verde": 785, "non_verde": 580 },
+      { "da": 4000, "a": 7999, "verde": 1188, "non_verde": 1188 },
+      { "da": 8000, "a": null, "verde": 1735, "non_verde": 1735 }
+    ]
+  },
+  "supporto_individuale_gioventu": {
+    "verificato": "Guida 2027 web, Table A2.1, identica per youth-exchanges e youth-participation (2026-12-18)",
+    "nota": "Euro al giorno per persona, in base al paese dove si svolge l'attività. Si conta anche un giorno di viaggio prima e uno dopo, più fino a 4 giorni in più per chi viaggia verde.",
+    "giorni_viaggio": 2,
+    "giorni_extra_verde_max": 4,
+    "euro_giorno": {
+      "Austria": 78, "Belgium": 78, "Bulgaria": 45, "Croatia": 57, "Cyprus": 63, "Czechia": 53, "Denmark": 81, "Estonia": 48,
+      "Finland": 79, "France": 67, "Germany": 71, "Greece": 68, "Hungary": 60, "Iceland": 76, "Ireland": 73, "Italy": 69,
+      "Latvia": 48, "Liechtenstein": 77, "Lithuania": 49, "Luxembourg": 77, "Malta": 57, "Netherlands": 69, "North Macedonia": 41,
+      "Norway": 83, "Poland": 51, "Portugal": 57, "Romania": 46, "Serbia": 47, "Slovakia": 48, "Slovenia": 54, "Spain": 58,
+      "Sweden": 72, "Switzerland": 77, "Türkiye": 50, "United Kingdom": 76,
+      "Neighbouring third countries not associated to the Programme": 44
+    }
+  },
+  "azioni": {
+    "KA210": {
+      "nome": "Partenariati su scala ridotta",
+      "nome_en": "Small-scale Partnerships",
+      "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships",
+      "durata_mesi": { "min": 6, "max": 24, "verificato": "Guida 2027 web, 2026-12-18" },
+      "partner_minimi": { "organizzazioni": 2, "paesi": 2, "verificato": "Guida 2027 web, 2026-12-18" },
+      "scadenza": { "testo": "9 marzo 12:00 (AN), secondo round eventuale 5 ottobre 12:00; sport a EACEA 9 marzo 17:00", "verificato": "Guida 2027 web, 2026-12-18" },
+      "soglia_totale": 60,
+      "soglie_verificato": "Guida 2027 web: 'at least 60 points … minimum 21 points' (2026-12-18)",
+      "criteri": [
+        { "chiave": "rilevanza", "titolo": "Rilevanza", "titolo_en": "Relevance", "max": 30, "minimo": 21, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The project proposal is relevant to the objectives and the priorities of the Action (highly relevant if it addresses 'inclusion and diversity' or the European priorities in the national context)", "The proposal is relevant for the respect and promotion of shared EU values and fighting any sort of discrimination", "The profile, experience and activities of the participating organisations are relevant for the field of the application", "The proposal brings added value at EU level by building capacity of organisations to engage in cross-border cooperation and networking"] },
+        { "chiave": "progettazione", "titolo": "Qualità della progettazione e dell'attuazione", "titolo_en": "Quality of the project design and implementation", "max": 30, "minimo": 15, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The project objectives are clearly defined, realistic and address the needs and goals of the participating organisations and the needs of their target groups", "The project is initiated, developed and carried out by organisations actively involved in the field of application", "The activities are designed in an accessible and inclusive way and are open to people with fewer opportunities", "The proposed methodology is clear, adequate and feasible; the work plan is clear, complete and effective, with phases for preparation, implementation and sharing results", "The project is cost-effective and allocates appropriate resources to each activity", "The project uses digital tools and learning methods to complement physical activities, and Erasmus+ online platforms where applicable", "The project is designed in an eco-friendly way and incorporates green practices", "The project encourages participation and civic engagement"] },
+        { "chiave": "partenariato", "titolo": "Qualità del partenariato e degli accordi di cooperazione", "titolo_en": "Quality of the partnership and cooperation arrangements", "max": 20, "minimo": 10, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The project involves an appropriate mix of participating organisations in terms of their profile", "The project includes organisations with demonstrated experience relevant to the field", "The project involves newcomers and less experienced organisations to the Action", "The proposed allocation of tasks demonstrates the commitment and active contribution of all participating organisations", "The proposal includes effective mechanisms for coordination and communication between the participating organisations"] },
+        { "chiave": "impatto", "titolo": "Impatto", "titolo_en": "Impact", "max": 20, "minimo": 10, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The proposal includes concrete and logical steps to integrate the project results in the regular work of participating organisations", "The project has the potential to positively impact its participants and participating organisations, as well as the wider community", "The proposal includes an appropriate way to evaluate the project outcomes", "The proposal includes concrete and effective steps to make the results known, share them with other organisations and the public, and publicly acknowledge the EU funding"] }
+      ],
+      "ex_aequo": "prima la rilevanza, poi l'impatto (dalla ricerca di dominio, non riletto qui)",
+      "budget": {
+        "tipo": "lump-sum",
+        "importi": [30000, 60000],
+        "verificato": "Guida 2027 web: 'two pre-defined lump sums grants: EUR 30 000 and EUR 60 000' (2026-12-18)",
+        "regole": "Il modulo deve indicare la quota del contributo assegnata a ogni attività. Il costo complessivo stimato deve superare il lump sum (cofinanziamento)."
+      },
+      "sezioni_verificato": "non verificato sul modulo 2027: sezioni ricalcate sui criteri della Guida",
+      "sezioni": [
+        { "chiave": "sintesi", "titolo": "Sintesi del progetto", "titolo_en": "Project summary", "criterio": null, "limite": null,
+          "domande": ["Objectives: what do you want to achieve by implementing the project?", "Implementation: what activities are you going to implement?", "Results: what project results and other outcomes do you expect?"] },
+        { "chiave": "rilevanza", "titolo": "Rilevanza del progetto", "titolo_en": "Relevance of the project", "criterio": "rilevanza", "limite": null, "domande_da_criterio": true },
+        { "chiave": "obiettivi", "titolo": "Obiettivi e progettazione", "titolo_en": "Project design and implementation", "criterio": "progettazione", "limite": null, "domande_da_criterio": true },
+        { "chiave": "attivita", "titolo": "Attività e quota del contributo", "titolo_en": "Project activities", "criterio": "progettazione", "limite": null,
+          "domande": ["List each activity with its content, venue, participants, timing and the portion of the lump sum allocated to it", "How do the activities lead to the objectives and the expected results?"] },
+        { "chiave": "partenariato", "titolo": "Partenariato e cooperazione", "titolo_en": "Partnership and cooperation arrangements", "criterio": "partenariato", "limite": null, "domande_da_criterio": true },
+        { "chiave": "impatto", "titolo": "Impatto", "titolo_en": "Impact", "criterio": "impatto", "limite": null, "domande_da_criterio": true }
+      ]
+    },
+    "KA220": {
+      "nome": "Partenariati di cooperazione",
+      "nome_en": "Cooperation Partnerships",
+      "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships",
+      "durata_mesi": { "min": 12, "max": 36, "verificato": "Guida 2027 web, 2026-12-18" },
+      "partner_minimi": { "organizzazioni": 3, "paesi": 3, "verificato": "Guida 2027 web, 2026-12-18" },
+      "scadenza": { "testo": "9 marzo 12:00 (AN), secondo round eventuale 5 ottobre 12:00; ONG europee e sport a EACEA 9 marzo 17:00", "verificato": "Guida 2027 web, 2026-12-18" },
+      "soglia_totale": 70,
+      "soglie_verificato": "Guida 2027 web: 'at least 70 points … minimum 18 points … 13 points for impact' (2026-12-18)",
+      "criteri": [
+        { "chiave": "rilevanza", "titolo": "Rilevanza del progetto", "titolo_en": "Relevance of the project", "max": 25, "minimo": 18, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The proposal is relevant for objectives and priorities of the Action (highly relevant if it addresses 'inclusion and diversity' or the European priorities in the national context)", "The proposal is relevant for the respect and promotion of shared EU values and fighting any sort of discrimination", "The profile, experience and activities of the participating organisations are relevant for the field of the application", "The proposal is based on a genuine and adequate needs analysis", "The proposal creates synergies between fields of education, training, youth and sport or has a strong impact on one or more of them", "The proposal is innovative", "The proposal is complementary to other initiatives already carried out by the participating organisations", "The proposal brings added value at EU level through results that would not be attained by activities carried out in a single country"] },
+        { "chiave": "progettazione", "titolo": "Qualità della progettazione e dell'attuazione", "titolo_en": "Quality of the project design and implementation", "max": 30, "minimo": 15, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The project objectives are clearly defined, realistic and address needs and goals of the participating organisations and of their target groups", "The proposed methodology is clear, adequate and feasible; the work plan is clear, complete and effective", "The project is cost-effective and allocates appropriate resources to each activity", "The project proposes appropriate quality control, monitoring and evaluation measures (on time, on budget)", "Qualitative and quantitative indicators are realistic, feasible and suitable", "The activities are accessible and inclusive and open to people with fewer opportunities", "The project uses digital tools and Erasmus+ online platforms where relevant", "The project is eco-friendly and encourages participation and civic engagement", "If there are training, teaching or learning activities: appropriate participants, practical arrangements and recognition of learning outcomes"] },
+        { "chiave": "partenariato", "titolo": "Qualità del partenariato e degli accordi di cooperazione", "titolo_en": "Quality of the partnership and the cooperation arrangements", "max": 20, "minimo": 10, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The project involves an appropriate mix of participating organisations (grassroots, past experience in the Programme, expertise)", "The project includes organisations with demonstrated experience relevant to the field", "The project involves newcomers and less experienced organisations to the Action", "The allocation of tasks demonstrates the commitment and active contribution of all participating organisations", "The proposal includes effective mechanisms for coordination and communication between partners and with other stakeholders", "If applicable, a partner from a third country not associated to the Programme brings an essential added value"] },
+        { "chiave": "impatto", "titolo": "Impatto", "titolo_en": "Impact", "max": 25, "minimo": 13, "verificato": "Guida 2027 web, 2026-12-18 (12,5 arrotondato a 13 dalla Guida)",
+          "domande": ["Concrete and logical steps to integrate the project results in the regular work of participating organisations", "Potential to positively impact participants, participating organisations and their wider communities", "Results can be used outside the participating organisations during and after the project, at local, regional, national or European level", "Concrete and effective steps to make the results known, share them and publicly acknowledge the EU funding", "If relevant, materials are freely available through open licences", "Concrete and effective steps to ensure the sustainability of the project after the EU grant has been used up"] }
+      ],
+      "ex_aequo": "prima la rilevanza, poi l'impatto (dalla ricerca di dominio, non riletto qui)",
+      "budget": {
+        "tipo": "lump-sum",
+        "importi": [120000, 250000, 400000],
+        "gestione_max_percento": 20,
+        "wp_attuazione_consigliati_max": 4,
+        "verificato": "Guida 2027 web: 'EUR 120 000, EUR 250 000 and EUR 400 000', 'maximum of 20% … project management work package', 'maximum of 4 implementation work packages … recommended' (2026-12-18)",
+        "regole": "Un work package di gestione (al massimo il 20% del totale) più work package di attuazione, ognuno con obiettivi, risultati e attività con il loro budget."
+      },
+      "sezioni_verificato": "non verificato sul modulo 2027: sezioni ricalcate sui criteri della Guida e sulla struttura tipica del modulo delle AN (ricerca di dominio, sezione 2.2)",
+      "sezioni": [
+        { "chiave": "sintesi", "titolo": "Sintesi del progetto", "titolo_en": "Project summary", "criterio": null, "limite": null,
+          "domande": ["Objectives: what do you want to achieve by implementing the project?", "Implementation: what activities are you going to implement?", "Results: what project results and other outcomes do you expect?"] },
+        { "chiave": "rilevanza", "titolo": "Rilevanza, bisogni e valore aggiunto europeo", "titolo_en": "Relevance of the project", "criterio": "rilevanza", "limite": null, "domande_da_criterio": true },
+        { "chiave": "gestione", "titolo": "Gestione del progetto", "titolo_en": "Project management", "criterio": "progettazione", "limite": null,
+          "domande": ["How will you monitor that the project activities are implemented in time and on budget, with the planned quality?", "Which qualitative and quantitative indicators will you use?", "What are the main risks and how will you manage them?", "How will you make the project accessible and inclusive, use digital tools, apply green practices and encourage participation?"] },
+        { "chiave": "work-package", "titolo": "Work package di attuazione", "titolo_en": "Work packages", "criterio": "progettazione", "limite": null,
+          "domande": ["For each work package: specific objectives, expected results (deliverables), activities with their budget, and indicators", "How does each work package contribute to the project objectives?"] },
+        { "chiave": "partenariato", "titolo": "Partenariato e cooperazione", "titolo_en": "Partnership and cooperation arrangements", "criterio": "partenariato", "limite": null, "domande_da_criterio": true },
+        { "chiave": "impatto", "titolo": "Impatto e sostenibilità", "titolo_en": "Impact", "criterio": "impatto", "limite": null, "domande_da_criterio": true }
+      ]
+    },
+    "KA152": {
+      "nome": "Scambi giovanili",
+      "nome_en": "Youth Exchanges",
+      "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-exchanges",
+      "durata_mesi": { "min": 3, "max": 24, "verificato": "Guida 2027 web, 2026-12-18" },
+      "partner_minimi": { "organizzazioni": 2, "paesi": 2, "verificato": "Guida 2027 web: minimo un'organizzazione d'invio e una di accoglienza di paesi diversi (2026-12-18)" },
+      "partecipanti": { "min": 16, "max": 60, "eta": "13-30", "verificato": "Guida 2027 web, 2026-12-18 (minimo 10 se tutti con minori opportunità)" },
+      "scadenza": { "testo": "11 febbraio 12:00 e 5 ottobre 12:00", "verificato": "Guida 2027 web, 2026-12-18" },
+      "soglia_totale": 60,
+      "soglie_verificato": "Guida 2027 web: 'At least 60 … at least half of the maximum score points in each of the three award criteria' (2026-12-18)",
+      "criteri": [
+        { "chiave": "rilevanza", "titolo": "Rilevanza, motivazione e impatto", "titolo_en": "Relevance, rationale and impact", "max": 30, "minimo": 15, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The applicant's profile, experience, activities and target young people are relevant for the field of youth", "The project addresses one or more priorities of the EU Youth Dialogue or the Youth Goals", "The project contributes to the inclusion and diversity, green, digital and participatory dimensions", "The project is relevant for the respect and promotion of shared EU values", "The activities address the needs of the participating organisations and participants", "The project produces high-quality learning outcomes for participants", "The project is likely to have an impact on participants and organisations and beyond, at local to European level", "The project introduces newcomers and less experienced organisations to the Action"] },
+        { "chiave": "progettazione", "titolo": "Qualità della progettazione", "titolo_en": "Quality of project design", "max": 40, "minimo": 20, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["All phases (preparation, implementation, follow-up) are described clearly, with young people involved in all phases", "Balanced representation of countries and gender; activities accessible, inclusive and open to diverse backgrounds and abilities", "The activities incorporate sustainable and environment-friendly practices", "The learning methods, including online/digital components, are appropriate", "Reflection, documentation of learning outcomes and use of Youthpass are appropriate"] },
+        { "chiave": "gestione", "titolo": "Qualità della gestione", "titolo_en": "Quality of project management", "max": 30, "minimo": 15, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["Practical arrangements, management and support modalities are satisfying", "Measures for safety and protection of participants are adequate and effective", "Tasks and responsibilities are clearly defined in accordance with the Erasmus Quality Standards", "The plan for cooperation and communication between organisations and stakeholders supports the management", "Appropriate evaluation of phases and outcomes", "Appropriate dissemination within and outside the participating organisations", "Measures to make results sustainable beyond the project's lifetime"] }
+      ],
+      "ex_aequo": "prima 'rilevanza, motivazione e impatto', poi 'qualità della progettazione' (Guida 2027 web)",
+      "budget": {
+        "tipo": "unit-cost",
+        "verificato": "Guida 2027 web, youth-exchanges, Funding rules (2026-12-18)",
+        "supporto_organizzativo_per_partecipante": 125,
+        "inclusione_organizzazioni_per_partecipante": 125,
+        "visita_preparatoria_per_persona": 680,
+        "nota": "Viaggio a fasce di distanza, supporto individuale a giornata secondo il paese dell'attività. Leader, facilitatori e accompagnatori non contano per supporto organizzativo e inclusione. Costi reali (inclusione partecipanti, costi eccezionali) fuori dal calcolatore."
+      },
+      "sezioni_verificato": "non verificato sul modulo 2027: sezioni ricalcate sui criteri della Guida",
+      "sezioni": [
+        { "chiave": "sintesi", "titolo": "Sintesi del progetto", "titolo_en": "Project summary", "criterio": null, "limite": null,
+          "domande": ["Background, objectives, number and profile of participants, activities and expected results"] },
+        { "chiave": "rilevanza", "titolo": "Rilevanza, motivazione e impatto", "titolo_en": "Relevance, rationale and impact", "criterio": "rilevanza", "limite": null, "domande_da_criterio": true },
+        { "chiave": "progettazione", "titolo": "Progettazione e attività", "titolo_en": "Project design", "criterio": "progettazione", "limite": null, "domande_da_criterio": true },
+        { "chiave": "gestione", "titolo": "Gestione, sicurezza e follow-up", "titolo_en": "Project management", "criterio": "gestione", "limite": null, "domande_da_criterio": true }
+      ]
+    },
+    "KA154": {
+      "nome": "Attività di partecipazione giovanile",
+      "nome_en": "Youth participation activities",
+      "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-participation",
+      "durata_mesi": { "min": 3, "max": 24, "verificato": "Guida 2027 web, 2026-12-18" },
+      "scadenza": { "testo": "11 febbraio 12:00 e 5 ottobre 12:00", "verificato": "Guida 2027 web, 2026-12-18" },
+      "soglia_totale": 60,
+      "soglie_verificato": "Guida 2027 web: 'At least 60 … at least half of the maximum score points in each of the three award criteria' (2026-12-18)",
+      "criteri": [
+        { "chiave": "rilevanza", "titolo": "Rilevanza, motivazione e impatto", "titolo_en": "Relevance, rationale and impact", "max": 30, "minimo": 15, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The applicant's profile, experience, activities and target groups are relevant for the field of youth", "The project addresses priorities of the EU Youth Dialogue or the Youth Goals", "The project contributes to the inclusion and diversity, green, digital and participatory dimensions", "The project is relevant for the respect and promotion of shared EU values", "The activities address the needs of the young people and participating organisations", "The project provides a European added value", "The project produces high-quality learning outcomes", "Likely impact on participants and organisations and on young people not directly participating, at local to European level", "The project introduces newcomers and less experienced organisations, including groups of young people"] },
+        { "chiave": "progettazione", "titolo": "Qualità della progettazione", "titolo_en": "Quality of project design", "max": 40, "minimo": 20, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["Consistency between identified needs, objectives, participant profiles and activities", "Preparation, implementation and follow-up described clearly, with young people involved in all phases", "Activities accessible and inclusive, open to diverse backgrounds and abilities", "Sustainable and environment-friendly practices", "Alternative, innovative and smart forms of youth participation", "Appropriate learning methods, reflection on learning outcomes and use of Youthpass"] },
+        { "chiave": "gestione", "titolo": "Qualità della gestione", "titolo_en": "Quality of project management", "max": 30, "minimo": 15, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["Practical arrangements, management and support modalities are satisfying", "Measures for safety and protection of participants are adequate and effective", "Tasks and responsibilities clearly defined in accordance with the Erasmus Quality Standards", "Plan for cooperation and communication between participants, organisations and stakeholders", "Appropriate evaluation of outcomes", "Appropriate dissemination within and outside the participating organisations", "Measures to make results sustainable beyond the project's lifetime"] }
+      ],
+      "ex_aequo": "prima 'rilevanza, motivazione e impatto', poi 'qualità della progettazione' (Guida 2027 web)",
+      "budget": {
+        "tipo": "unit-cost",
+        "verificato": "Guida 2027 web, youth-participation, Funding rules (2026-12-18)",
+        "massimo_progetto": 60000,
+        "gestione_per_mese": 500,
+        "coaching_giorni_max": 12,
+        "coaching_per_giorno": {
+          "1": { "euro": 241, "paesi": ["Austria", "Belgium", "Denmark", "Finland", "France", "Germany", "Iceland", "Ireland", "Italy", "Liechtenstein", "Luxembourg", "Netherlands", "Norway", "Sweden", "Switzerland", "United Kingdom"] },
+          "2": { "euro": 137, "paesi": ["Cyprus", "Czechia", "Estonia", "Greece", "Latvia", "Malta", "Portugal", "Slovenia", "Slovakia", "Spain"] },
+          "3": { "euro": 74, "paesi": ["Bulgaria", "Croatia", "Hungary", "Lithuania", "North Macedonia", "Poland", "Romania", "Serbia", "Türkiye"] }
+        },
+        "eventi_per_persona": 100,
+        "inclusione_organizzazioni_per_partecipante": 125,
+        "nota": "Il coaching va motivato e lo approva l'AN. Viaggio a fasce di distanza, supporto individuale a giornata secondo il paese dell'attività. Costi reali (inclusione partecipanti, costi eccezionali) fuori dal calcolatore."
+      },
+      "sezioni_verificato": "non verificato sul modulo 2027: sezioni ricalcate sui criteri della Guida",
+      "sezioni": [
+        { "chiave": "sintesi", "titolo": "Sintesi del progetto", "titolo_en": "Project summary", "criterio": null, "limite": null,
+          "domande": ["Background, objectives, young people involved, activities and expected results"] },
+        { "chiave": "rilevanza", "titolo": "Rilevanza, motivazione e impatto", "titolo_en": "Relevance, rationale and impact", "criterio": "rilevanza", "limite": null, "domande_da_criterio": true },
+        { "chiave": "progettazione", "titolo": "Progettazione e attività", "titolo_en": "Project design", "criterio": "progettazione", "limite": null, "domande_da_criterio": true },
+        { "chiave": "gestione", "titolo": "Gestione, sicurezza e follow-up", "titolo_en": "Project management", "criterio": "gestione", "limite": null, "domande_da_criterio": true }
+      ]
+    },
+    "KA122": {
+      "nome": "Progetti di mobilità a breve termine (scuola, IFP, adulti)",
+      "nome_en": "Short-term projects for mobility of learners and staff",
+      "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/adult-learners-and-staff",
+      "fonti_altre": ["https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/school-pupils-and-staff", "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/vet-learners-and-staff"],
+      "durata_mesi": { "min": 6, "max": 24, "verificato": "Guida 2027 web, adult-learners-and-staff, 2026-12-18 (scuola e IFP non riletti)" },
+      "scadenza": { "testo": "18 febbraio 12:00; secondo round eventuale 5 ottobre 12:00 se l'AN lo apre", "verificato": "Guida 2027 web, 2026-12-18" },
+      "soglia_totale": 60,
+      "soglie_verificato": "Guida 2027 web, uguale per scuola, IFP e adulti: 'at least 60 … at least half of the maximum points in each' (2026-12-18). Corregge la ricerca di dominio (30/40/30)",
+      "criteri": [
+        { "chiave": "rilevanza", "titolo": "Rilevanza", "titolo_en": "Relevance", "max": 20, "minimo": 10, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The applicant's profile, experience, activities and target population of learners are relevant for the field", "The proposal is relevant for the objectives of the action", "The proposal is relevant for the respect and promotion of shared EU values", "Relevance for the specific priorities: supporting newcomers and less experienced organisations, supporting participants with fewer opportunities"] },
+        { "chiave": "progettazione", "titolo": "Qualità della progettazione", "titolo_en": "Quality of project design", "max": 50, "minimo": 25, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["The project objectives address the needs of the applicant organisation, its staff and learners in a clear and concrete way", "The proposed activities are appropriate for the achievement of the objectives", "Operational and logistical aspects (such as venues) are appropriate and cost-effective", "The project incorporates environmentally sustainable and responsible practices", "The project uses digital tools (eTwinning, EPALE) and learning methods to complement physical mobility"] },
+        { "chiave": "follow-up", "titolo": "Qualità delle azioni di follow-up", "titolo_en": "Quality of follow-up actions", "max": 30, "minimo": 15, "verificato": "Guida 2027 web, 2026-12-18",
+          "domande": ["Tasks and responsibilities for delivery of activities are clearly defined in accordance with the Erasmus quality standards", "Concrete and logical steps to integrate the results of mobility activities in the organisation's regular work", "Appropriate way of evaluating the project outcomes", "Concrete and effective steps to make the results known, share them and publicly acknowledge the EU funding"] }
+      ],
+      "budget": {
+        "tipo": "unit-cost",
+        "verificato": "Guida 2027 web, adult-learners-and-staff, school-pupils-and-staff, vet-learners-and-staff (2026-12-18)",
+        "nota": "Il budget lo calcola la piattaforma dai flussi di mobilità. Le tariffe giornaliere del supporto individuale le fissa ogni AN dentro intervalli della Guida: non sono nel calcolatore. L'AN può fissare un massimo per progetto.",
+        "supporto_organizzativo": { "breve_termine_per_partecipante": 350, "oltre_100_partecipanti": 200, "lungo_termine_per_partecipante": 500, "corsi_esperti_per_partecipante": 100 },
+        "inclusione_organizzazioni_per_partecipante": 125,
+        "visita_preparatoria_per_persona": 680,
+        "quote_corsi_per_giorno": 80
+      },
+      "sezioni_verificato": "non verificato sul modulo 2027: sezioni ricalcate sui criteri della Guida e sulla struttura tipica del modulo KA1 (ricerca di dominio, sezione 2.1)",
+      "sezioni": [
+        { "chiave": "contesto", "titolo": "Background ed esperienza", "titolo_en": "Background and experience", "criterio": "rilevanza", "limite": null, "domande_da_criterio": true },
+        { "chiave": "obiettivi", "titolo": "Obiettivi e attività", "titolo_en": "Objectives and activities", "criterio": "progettazione", "limite": null, "domande_da_criterio": true },
+        { "chiave": "follow-up", "titolo": "Follow-up e impatto", "titolo_en": "Follow-up", "criterio": "follow-up", "limite": null, "domande_da_criterio": true },
+        { "chiave": "sintesi", "titolo": "Sintesi del progetto", "titolo_en": "Project summary", "criterio": null, "limite": null,
+          "domande": ["Context, objectives, number and profile of participants, activities and expected results"] }
+      ]
+    }
+  }
+}

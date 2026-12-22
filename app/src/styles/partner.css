@@ -1,0 +1,55 @@
+/* Partner: CRM denso. Gli stati della relazione: tinte tenui per il cammino, verde e rosso solo per confermato e non interessato. */
+.pt-pannello { margin-bottom: var(--space-lg); display: grid; gap: var(--space-md); }
+.pt-pannello h2 { font-size: var(--text-lg); }
+.pt-pannello__nota { color: var(--inchiostro-2); font-size: var(--text-sm); max-width: 80ch; }
+.pt-pannello__mano summary { cursor: pointer; font-size: var(--text-sm); color: var(--link); font-weight: 500; border-radius: var(--r-md); }
+.pt-pannello__mano summary:focus-visible { outline: 2px solid var(--azione); outline-offset: 2px; }
+.pt-pannello__mano ol { margin: var(--space-sm) 0; padding-left: var(--space-lg); font-size: var(--text-sm); display: grid; gap: var(--space-2xs); }
+
+.pt-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+.pt-azioni__stato { font-size: var(--text-sm); color: var(--inchiostro-2); }
+.pt-muto { color: var(--inchiostro-2); font-size: var(--text-sm); }
+
+/* Tabella CRM: righe più basse delle tabelle bandi */
+.pt-tabella td { padding-block: var(--space-xs); vertical-align: middle; }
+.pt-tabella .tags { max-width: 26rem; }
+
+/* Stato: select a pillola, colore per stato */
+.pt-stato-scelta { min-height: var(--alto); padding: 0 var(--space-sm); border-radius: var(--r-pill); font-size: var(--text-sm); font-weight: 500; border-color: transparent; background: var(--filetto); transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.pt-stato-scelta[data-stato="nessuno"] { background: var(--bianco); border-color: var(--filetto); color: var(--inchiostro-2); font-weight: 400; }
+:is(.pt-stato-scelta, .pt-stato)[data-stato="da-contattare"] { --tono: var(--hover); }
+:is(.pt-stato-scelta, .pt-stato)[data-stato="contattato"] { --tono: var(--blu-tinta); }
+:is(.pt-stato-scelta, .pt-stato)[data-stato="interessato"] { --tono: var(--blu-filo); }
+:is(.pt-stato-scelta, .pt-stato)[data-stato="confermato"] { --tono: var(--fatto-fondo); --tono-testo: var(--fatto); }
+:is(.pt-stato-scelta, .pt-stato)[data-stato="non-interessato"] { --tono: var(--urgente-fondo); --tono-testo: var(--urgente); }
+.pt-stato-scelta:not([data-stato="nessuno"]) { background: var(--tono); color: var(--tono-testo, inherit); }
+
+/* Scheda */
+.pt-colonna { display: grid; gap: var(--space-lg); min-width: 0; }
+.pt-colonna > .foglio h2, .pt-titolo h2 { font-size: var(--text-lg); margin-bottom: var(--space-sm); }
+.pt-colonna > .foglio { display: grid; gap: var(--space-sm); align-content: start; }
+.pt-titolo { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); }
+.pt-sotto { font-size: var(--text-sm); font-weight: 500; color: var(--inchiostro-2); margin-top: var(--space-xs); }
+.btn.pt-elimina { justify-self: start; color: var(--urgente); margin-top: var(--space-sm); }
+
+.pt-stati { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.pt-stati legend { margin-bottom: var(--space-xs); }
+.pt-stato { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm); border-radius: var(--r-pill); border: 1px solid var(--filetto); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.pt-stato:hover { border-color: var(--inchiostro-2); }
+.pt-stato:has(input:checked) { background: var(--tono); color: var(--tono-testo, inherit); border-color: var(--inchiostro-2); font-weight: 500; }
+.pt-stato:has(input:focus-visible) { outline: 2px solid var(--azione); outline-offset: 2px; }
+.pt-stato input { accent-color: var(--link); margin: 0; min-height: 0; }
+
+.pt-storico { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); border-left: 2px solid var(--filetto); padding-left: var(--space-sm); }
+.pt-storico__data { font-family: var(--mono); color: var(--inchiostro-2); margin-right: var(--space-xs); }
+
+.pt-comunicazione, .pt-email { display: grid; gap: var(--space-sm); }
+.pt-email { border-top: 1px solid var(--filetto); padding-top: var(--space-md); }
+
+.pt-contatti { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
+.pt-contatti li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--filetto); }
+.pt-tabella td.num .tabella__meta { font-family: var(--font); white-space: nowrap; }
+.pt-colonna select, .pt-colonna input:not([type="radio"]) { width: 100%; min-width: 0; }
+.pt-colonna > .foglio > .campo, .pt-colonna > .foglio > .btn { margin-top: 0; }
+
+.pt-origini { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--inchiostro-2); overflow-wrap: anywhere; }

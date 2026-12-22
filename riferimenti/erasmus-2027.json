@@ -1,0 +1,266 @@
+{
+  "invito": "Erasmus+ 2027",
+  "pubblicazione": "2026-11-18",
+  "controllato_il": "2026-12-18",
+  "nota": "Azioni decentrate (Agenzie nazionali italiane), assenti dall'API SEDIA. Date controllate sulla Guida al programma web (erasmus-plus.ec.europa.eu/programme-guide/part-b), che riporta i Call ID 2027 e date diverse da quelle 2026. verificato=false: data presente nella Guida ma secondo round lasciato alla scelta dell'Agenzia nazionale. Accreditamenti KA120/KA150: pagine della Guida non accessibili (403) il 2026-12-18, non inclusi. Ora sempre di Bruxelles.",
+  "azioni": [
+    {
+      "codice": "KA210-SCH", "titolo": "Partenariati su scala ridotta, istruzione scolastica", "settore": "scuola",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships",
+      "forma": "lump sum", "importi": [30000, 60000],
+      "chi": "qualsiasi organizzazione pubblica o privata attiva nell'istruzione scolastica, con sede in uno Stato UE o paese terzo associato; almeno 2 organizzazioni di 2 paesi",
+      "beneficiari": ["scuole", "associazioni", "enti pubblici", "enti di formazione"],
+      "descrizione": "Progetti piccoli per organizzazioni con poca esperienza europea o per nuovi arrivati nel programma. Bastano due organizzazioni di due paesi diversi e la durata va da 6 a 24 mesi. Il contributo è una somma forfettaria di 30.000 € o 60.000 €, scelta in base alle attività previste. Una stessa organizzazione può comparire al massimo in 5 domande per scadenza. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA210-ADU", "titolo": "Partenariati su scala ridotta, educazione degli adulti", "settore": "adulti",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships",
+      "forma": "lump sum", "importi": [30000, 60000],
+      "chi": "qualsiasi organizzazione pubblica o privata attiva nell'educazione degli adulti, con sede in uno Stato UE o paese terzo associato; almeno 2 organizzazioni di 2 paesi",
+      "beneficiari": ["associazioni", "enti del terzo settore", "enti pubblici", "enti di formazione", "biblioteche e musei"],
+      "descrizione": "Partenariati di piccola scala per chi lavora con gli adulti: associazioni culturali, enti di formazione, biblioteche, centri per l'educazione permanente. Servono almeno due organizzazioni di due paesi e la durata è di 6-24 mesi. Il contributo è forfettario, 30.000 € o 60.000 €, e si rendiconta sui risultati, non sulle spese. Massimo 5 domande per organizzazione e per scadenza. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA210-VET", "titolo": "Partenariati su scala ridotta, istruzione e formazione professionale", "settore": "VET",
+      "agenzia": "Agenzia nazionale Erasmus+ INAPP", "agenzia_url": "https://www.erasmusplus.it/formazione/erasmus-per-la-formazione-professionale/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships",
+      "forma": "lump sum", "importi": [30000, 60000],
+      "chi": "qualsiasi organizzazione pubblica o privata attiva nell'istruzione e formazione professionale, con sede in uno Stato UE o paese terzo associato; almeno 2 organizzazioni di 2 paesi",
+      "beneficiari": ["enti di formazione", "istituti professionali", "imprese", "associazioni"],
+      "descrizione": "Partenariati di piccola scala nel settore della formazione professionale, gestiti in Italia da INAPP. Servono almeno due organizzazioni di due paesi e la durata è di 6-24 mesi. Il contributo è una somma forfettaria di 30.000 € o 60.000 €. Nel 2026 INAPP ha aperto anche il secondo round di ottobre: per il 2027 la data del 5 ottobre c'è nella Guida ma l'apertura va confermata dall'Agenzia.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships" },
+        { "data": "2027-10-05", "ora": "12:00", "round": "secondo round, se aperto", "stato": "in-arrivo", "verificato": false, "nota": "data nella Guida 2027; il secondo round lo decide l'Agenzia nazionale (nel 2026 INAPP l'ha aperto)", "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA210-YOU", "titolo": "Partenariati su scala ridotta, gioventù", "settore": "gioventù",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships",
+      "forma": "lump sum", "importi": [30000, 60000],
+      "chi": "qualsiasi organizzazione pubblica o privata attiva nel settore giovanile, con sede in uno Stato UE o paese terzo associato; almeno 2 organizzazioni di 2 paesi; non i gruppi informali",
+      "beneficiari": ["associazioni", "organizzazioni giovanili", "enti del terzo settore", "enti pubblici"],
+      "descrizione": "La porta d'ingresso più usata dalle associazioni giovanili per un primo progetto europeo. Bastano due organizzazioni di due paesi, la durata è di 6-24 mesi e il contributo è di 30.000 € o 60.000 € a forfait. I gruppi informali di giovani non possono candidarsi. Massimo 5 domande per organizzazione e per scadenza. Un secondo round il 5 ottobre è possibile solo se l'Agenzia lo apre.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/small-scale-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA220-SCH", "titolo": "Partenariati di cooperazione, istruzione scolastica", "settore": "scuola",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships",
+      "forma": "lump sum", "importi": [120000, 250000, 400000],
+      "chi": "qualsiasi organizzazione pubblica o privata con sede in uno Stato UE o paese terzo associato; coordinatore costituito da almeno 2 anni; almeno 3 organizzazioni di 3 paesi",
+      "beneficiari": ["scuole", "associazioni", "enti pubblici", "università", "enti di formazione"],
+      "descrizione": "Partenariati più grandi per sviluppare pratiche innovative nella scuola insieme a partner di almeno tre paesi. Il coordinatore deve esistere da almeno due anni alla scadenza. Il contributo è forfettario, 120.000 €, 250.000 € o 400.000 €, per progetti di 12-36 mesi organizzati in work package. Una stessa organizzazione può comparire al massimo in 10 domande per scadenza. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA220-ADU", "titolo": "Partenariati di cooperazione, educazione degli adulti", "settore": "adulti",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships",
+      "forma": "lump sum", "importi": [120000, 250000, 400000],
+      "chi": "qualsiasi organizzazione pubblica o privata con sede in uno Stato UE o paese terzo associato; coordinatore costituito da almeno 2 anni; almeno 3 organizzazioni di 3 paesi",
+      "beneficiari": ["associazioni", "enti del terzo settore", "enti pubblici", "enti di formazione", "università"],
+      "descrizione": "Partenariati di cooperazione per l'educazione degli adulti, con almeno tre organizzazioni di tre paesi. Il coordinatore deve essere costituito da almeno due anni. Il contributo è una somma forfettaria di 120.000 €, 250.000 € o 400.000 € e la gestione del progetto può pesare al massimo il 20%. La valutazione ha soglia 70 punti, con almeno 18 sulla rilevanza. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA220-VET", "titolo": "Partenariati di cooperazione, istruzione e formazione professionale", "settore": "VET",
+      "agenzia": "Agenzia nazionale Erasmus+ INAPP", "agenzia_url": "https://www.erasmusplus.it/formazione/erasmus-per-la-formazione-professionale/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships",
+      "forma": "lump sum", "importi": [120000, 250000, 400000],
+      "chi": "qualsiasi organizzazione pubblica o privata con sede in uno Stato UE o paese terzo associato; coordinatore costituito da almeno 2 anni; almeno 3 organizzazioni di 3 paesi",
+      "beneficiari": ["enti di formazione", "istituti professionali", "imprese", "associazioni", "enti pubblici"],
+      "descrizione": "Partenariati di cooperazione nella formazione professionale, gestiti in Italia da INAPP. Servono almeno tre organizzazioni di tre paesi e un coordinatore costituito da almeno due anni. Il contributo è forfettario, 120.000 €, 250.000 € o 400.000 €, per progetti di 12-36 mesi. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA220-YOU", "titolo": "Partenariati di cooperazione, gioventù", "settore": "gioventù",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships",
+      "forma": "lump sum", "importi": [120000, 250000, 400000],
+      "chi": "qualsiasi organizzazione pubblica o privata con sede in uno Stato UE o paese terzo associato; coordinatore costituito da almeno 2 anni; almeno 3 organizzazioni di 3 paesi",
+      "beneficiari": ["associazioni", "organizzazioni giovanili", "enti del terzo settore", "enti pubblici"],
+      "descrizione": "Partenariati di cooperazione nel settore giovanile, per organizzazioni che hanno già esperienza di progetti. Servono almeno tre organizzazioni di tre paesi e il coordinatore deve esistere da almeno due anni. Il contributo è forfettario, 120.000 €, 250.000 € o 400.000 €, per progetti di 12-36 mesi. Le ONG europee presentano invece a EACEA con un invito separato. Un secondo round il 5 ottobre è possibile solo se l'Agenzia lo apre.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA220-HED", "titolo": "Partenariati di cooperazione, istruzione superiore", "settore": "istruzione superiore",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships",
+      "forma": "lump sum", "importi": [120000, 250000, 400000],
+      "chi": "qualsiasi organizzazione pubblica o privata con sede in uno Stato UE o paese terzo associato; coordinatore costituito da almeno 2 anni; almeno 3 organizzazioni di 3 paesi",
+      "beneficiari": ["università", "enti di ricerca", "associazioni", "imprese", "enti pubblici"],
+      "descrizione": "Partenariati di cooperazione per l'istruzione superiore, aperti anche ad associazioni e imprese che lavorano con le università. Servono almeno tre organizzazioni di tre paesi e un coordinatore costituito da almeno due anni. Il contributo è forfettario, 120.000 €, 250.000 € o 400.000 €, per progetti di 12-36 mesi. In questo settore non esistono i partenariati su scala ridotta.",
+      "scadenze": [
+        { "data": "2027-03-09", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-2/cooperation-partnerships" }
+      ]
+    },
+    {
+      "codice": "KA152-YOU", "titolo": "Scambi giovanili", "settore": "gioventù",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-exchanges",
+      "forma": "unit cost", "importi": [],
+      "chi": "organizzazioni pubbliche o private e gruppi informali di giovani, con sede in uno Stato UE o paese terzo associato",
+      "beneficiari": ["associazioni", "organizzazioni giovanili", "gruppi informali di giovani", "enti pubblici"],
+      "descrizione": "Incontri di gruppi di giovani di almeno due paesi che vivono e lavorano insieme su un tema per qualche giorno. Possono candidarsi anche i gruppi informali di giovani. Il contributo si calcola a costi unitari: viaggio per fascia di distanza, supporto organizzativo per partecipante, inclusione. Una stessa organizzazione può comparire in massimo 5 domande per scadenza. Le scadenze sono due: febbraio per i progetti che partono da giugno, ottobre per quelli dell'anno dopo.",
+      "scadenze": [
+        { "data": "2027-02-11", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-exchanges" },
+        { "data": "2027-10-05", "ora": "12:00", "round": "secondo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-exchanges" }
+      ]
+    },
+    {
+      "codice": "KA153-YOU", "titolo": "Mobilità degli animatori socioeducativi", "settore": "gioventù",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-workers",
+      "forma": "unit cost", "importi": [],
+      "chi": "organizzazioni pubbliche o private attive nel settore giovanile, con sede in uno Stato UE o paese terzo associato",
+      "beneficiari": ["associazioni", "organizzazioni giovanili", "enti del terzo settore", "enti pubblici"],
+      "descrizione": "Formazione all'estero per chi lavora con i giovani: seminari, corsi, visite di studio, job shadowing. Serve a portare nell'organizzazione metodi nuovi di animazione socioeducativa. Il contributo è a costi unitari per viaggio, supporto organizzativo e inclusione. Le scadenze sono due, a febbraio e a ottobre.",
+      "scadenze": [
+        { "data": "2027-02-11", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-workers" },
+        { "data": "2027-10-05", "ora": "12:00", "round": "secondo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-workers" }
+      ]
+    },
+    {
+      "codice": "KA154-YOU", "titolo": "Attività di partecipazione giovanile", "settore": "gioventù",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-participation",
+      "forma": "unit cost", "importi": [],
+      "chi": "organizzazioni giovanili, enti pubblici o privati e gruppi informali di giovani, con sede in uno Stato UE o paese terzo associato",
+      "beneficiari": ["gruppi informali di giovani", "organizzazioni giovanili", "associazioni", "enti pubblici"],
+      "descrizione": "Progetti in cui i giovani partecipano alla vita democratica: consultazioni, dibattiti con i decisori, campagne, laboratori. Si possono fare anche solo in Italia, senza partner esteri. Il contributo è a costi unitari: gestione del progetto a mese, coaching, eventi, viaggio e inclusione. La soglia di finanziabilità è 60 punti su 100. Le scadenze sono due, a febbraio e a ottobre.",
+      "scadenze": [
+        { "data": "2027-02-11", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-participation" },
+        { "data": "2027-10-05", "ora": "12:00", "round": "secondo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/youth-participation" }
+      ]
+    },
+    {
+      "codice": "KA155-YOU", "titolo": "DiscoverEU, azione per l'inclusione", "settore": "gioventù",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/discovereu",
+      "forma": "unit cost", "importi": [],
+      "chi": "organizzazioni pubbliche o private che lavorano con giovani con minori opportunità, con sede in uno Stato UE o paese terzo associato",
+      "beneficiari": ["associazioni", "organizzazioni giovanili", "enti del terzo settore", "enti pubblici"],
+      "descrizione": "Viaggi in Europa, soprattutto in treno, per gruppi di diciottenni con minori opportunità, accompagnati dall'organizzazione. Il progetto prepara il viaggio, lo accompagna e ne cura il seguito. Il contributo è a costi unitari. La scadenza principale è a febbraio; un round a ottobre è possibile se l'Agenzia lo apre (nel 2026 AIG l'ha aperto).",
+      "scadenze": [
+        { "data": "2027-02-11", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/discovereu" },
+        { "data": "2027-10-05", "ora": "12:00", "round": "secondo round, se aperto", "stato": "in-arrivo", "verificato": false, "nota": "data nella Guida 2027; il round aggiuntivo lo decide l'Agenzia nazionale (nel 2026 AIG l'ha aperto)", "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/discovereu" }
+      ]
+    },
+    {
+      "codice": "KA151-YOU", "titolo": "Progetti di mobilità per organizzazioni giovanili accreditate", "settore": "gioventù",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/accredited-youth-organisations",
+      "forma": "unit cost", "importi": [],
+      "chi": "solo organizzazioni con accreditamento Erasmus nel settore gioventù (KA150)",
+      "beneficiari": ["organizzazioni giovanili accreditate"],
+      "descrizione": "Domanda di budget annuale per chi ha già l'accreditamento Erasmus gioventù. Non c'è una valutazione a punti del progetto: il budget si assegna in base al piano di attività approvato con l'accreditamento. Copre scambi giovanili, mobilità degli animatori e attività di partecipazione, a costi unitari. I progetti partono dal 1 giugno.",
+      "scadenze": [
+        { "data": "2027-02-11", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/accredited-youth-organisations" }
+      ]
+    },
+    {
+      "codice": "KA182-SPO", "titolo": "Mobilità del personale sportivo", "settore": "sport",
+      "agenzia": "Agenzia Italiana per la Gioventù", "agenzia_url": "https://agenziagioventu.gov.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/sports-staff",
+      "forma": "unit cost", "importi": [],
+      "chi": "organizzazioni pubbliche o private attive nello sport di base (per esempio associazioni sportive dilettantistiche), con sede in uno Stato UE o paese terzo associato",
+      "beneficiari": ["associazioni sportive", "enti del terzo settore", "enti pubblici"],
+      "descrizione": "Periodi di formazione o osservazione all'estero per allenatori, istruttori e staff, anche volontario, dello sport di base. Serve a migliorare le competenze e la gestione dell'organizzazione sportiva. Il contributo è a costi unitari. La scadenza principale è a febbraio; un round a ottobre è possibile se l'Agenzia lo apre (nel 2026 AIG l'ha aperto).",
+      "scadenze": [
+        { "data": "2027-02-11", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/sports-staff" },
+        { "data": "2027-10-05", "ora": "12:00", "round": "secondo round, se aperto", "stato": "in-arrivo", "verificato": false, "nota": "data nella Guida 2027; il round aggiuntivo lo decide l'Agenzia nazionale (nel 2026 AIG l'ha aperto)", "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/sports-staff" }
+      ]
+    },
+    {
+      "codice": "KA121-SCH", "titolo": "Progetti di mobilità per scuole accreditate", "settore": "scuola",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/school-pupils-and-staff",
+      "forma": "unit cost", "importi": [],
+      "chi": "solo organizzazioni con accreditamento Erasmus nel settore scuola (KA120)",
+      "beneficiari": ["scuole accreditate", "consorzi accreditati"],
+      "descrizione": "Domanda di budget annuale per scuole e consorzi già accreditati. Il budget si assegna per formula, senza punteggio sul progetto, e finanzia mobilità di alunni e personale a costi unitari. I progetti partono il 1 giugno e durano inizialmente 15 mesi.",
+      "scadenze": [
+        { "data": "2027-02-18", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/school-pupils-and-staff" }
+      ]
+    },
+    {
+      "codice": "KA121-VET", "titolo": "Progetti di mobilità per enti VET accreditati", "settore": "VET",
+      "agenzia": "Agenzia nazionale Erasmus+ INAPP", "agenzia_url": "https://www.erasmusplus.it/formazione/erasmus-per-la-formazione-professionale/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/vet-learners-and-staff",
+      "forma": "unit cost", "importi": [],
+      "chi": "solo organizzazioni con accreditamento Erasmus nella formazione professionale (KA120)",
+      "beneficiari": ["enti di formazione accreditati", "istituti professionali accreditati"],
+      "descrizione": "Domanda di budget annuale per gli enti di formazione professionale già accreditati. Finanzia tirocini all'estero per allievi e neodiplomati e mobilità del personale, a costi unitari. Il budget si assegna per formula. I progetti partono il 1 giugno e durano inizialmente 15 mesi.",
+      "scadenze": [
+        { "data": "2027-02-18", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/vet-learners-and-staff" }
+      ]
+    },
+    {
+      "codice": "KA121-ADU", "titolo": "Progetti di mobilità per enti accreditati dell'educazione degli adulti", "settore": "adulti",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/adult-learners-and-staff",
+      "forma": "unit cost", "importi": [],
+      "chi": "solo organizzazioni con accreditamento Erasmus nell'educazione degli adulti (KA120)",
+      "beneficiari": ["enti accreditati dell'educazione degli adulti", "associazioni accreditate"],
+      "descrizione": "Domanda di budget annuale per le organizzazioni dell'educazione degli adulti già accreditate. Finanzia mobilità di discenti adulti e personale, a costi unitari. Il budget si assegna per formula, senza punteggio sul progetto. I progetti partono il 1 giugno e durano inizialmente 15 mesi.",
+      "scadenze": [
+        { "data": "2027-02-18", "ora": "12:00", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/adult-learners-and-staff" }
+      ]
+    },
+    {
+      "codice": "KA122-SCH", "titolo": "Progetti di mobilità a breve termine, istruzione scolastica", "settore": "scuola",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/school-pupils-and-staff",
+      "forma": "unit cost", "importi": [],
+      "chi": "scuole e organizzazioni del settore scolastico non accreditate, con sede in Italia",
+      "beneficiari": ["scuole", "enti pubblici"],
+      "descrizione": "Il modo più semplice per una scuola non accreditata di fare mobilità all'estero di alunni e docenti. Il contributo è a costi unitari: viaggio, supporto individuale e organizzativo, inclusione. C'è un limite al numero di progetti a breve termine che una stessa organizzazione può ottenere in pochi anni. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-02-18", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/school-pupils-and-staff" }
+      ]
+    },
+    {
+      "codice": "KA122-VET", "titolo": "Progetti di mobilità a breve termine, formazione professionale", "settore": "VET",
+      "agenzia": "Agenzia nazionale Erasmus+ INAPP", "agenzia_url": "https://www.erasmusplus.it/formazione/erasmus-per-la-formazione-professionale/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/vet-learners-and-staff",
+      "forma": "unit cost", "importi": [],
+      "chi": "enti di formazione professionale non accreditati, con sede in Italia",
+      "beneficiari": ["enti di formazione", "istituti professionali", "imprese"],
+      "descrizione": "Mobilità all'estero di allievi, neodiplomati e personale della formazione professionale per enti non accreditati. Il contributo è a costi unitari: viaggio, supporto individuale e organizzativo, inclusione. C'è un limite al numero di progetti a breve termine ottenibili da una stessa organizzazione. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-02-18", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/vet-learners-and-staff" }
+      ]
+    },
+    {
+      "codice": "KA122-ADU", "titolo": "Progetti di mobilità a breve termine, educazione degli adulti", "settore": "adulti",
+      "agenzia": "Agenzia nazionale Erasmus+ INDIRE", "agenzia_url": "https://www.erasmusplus.it/",
+      "guida_url": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/adult-learners-and-staff",
+      "forma": "unit cost", "importi": [],
+      "chi": "organizzazioni dell'educazione degli adulti non accreditate, con sede in Italia",
+      "beneficiari": ["associazioni", "enti del terzo settore", "enti di formazione", "enti pubblici"],
+      "descrizione": "Mobilità all'estero di discenti adulti e del personale per le organizzazioni non accreditate, comprese le associazioni che fanno educazione degli adulti. Il contributo è a costi unitari: viaggio, supporto individuale e organizzativo, inclusione. C'è un limite al numero di progetti a breve termine ottenibili da una stessa organizzazione. Un secondo round il 5 ottobre è possibile solo se l'Agenzia nazionale lo apre.",
+      "scadenze": [
+        { "data": "2027-02-18", "ora": "12:00", "round": "primo round", "verificato": true, "fonte": "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1/adult-learners-and-staff" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# OCR in produzione (Docker): elenco completo e fissato, installato con --no-deps e --only-binary.
+# opencv-python-headless al posto di opencv-python (che rapidocr chiederebbe): niente libGL nell'immagine.
+# Python 3.11 (Debian bookworm): numpy 2.4.x è l'ultima con wheel cp311; tutte hanno wheel linux aarch64 e x86_64.
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.4.6
+pymupdf==2.3
+pymupdf-layout==2.3
+pymupdf4llm==2.3
+pyclipper==1.4.0
+shapely==2.2.0
+pillow==13.0.0
+pyyaml==6.0.5
+six==1.17.0
+tqdm==4.70.2
+flatbuffers==26.12.11
+packaging==26.4
+protobuf==7.37.0
+psutil==7.2.2
+networkx==3.6.1
+tabulate==0.10.0
