@@ -174,3 +174,19 @@ test('elenco dei bandi: leggero, e sempre aggiornato dopo una raccolta (nessuna 
   assert.equal((await chiama('lettore', '/bandi')).d.length, 2);
   assert.equal((await chiama('lettore', '/organizzazioni/alfa/bandi-adatti')).d.length, 2);
 });
+
+test('un file fatto di soli commenti si controlla subito', async () => {
+  const { tipoLogo } = await import('./rotte/12-logo.mjs'), inizio = Date.now();
+  assert.equal(tipoLogo(Buffer.from('<!---->'.repeat(580))), null);
+  assert.equal(tipoLogo(Buffer.from('<!-- mai chiuso <svg>')), null);
+  assert.ok(Date.now() - inizio < 1000);
+  for (const t of ['<svg>', '\uFEFF <?xml version="1.0"?>\n<!-- a --> <!---->\n<!DOCTYPE svg PUBLIC "x">\n<!-- b --><SVG width="1">']) assert.equal(tipoLogo(Buffer.from(t)), 'svg');
+});
+
+test('senza accesso un corpo grande si rifiuta, con accesso no', async () => {
+  const manda = (cookie, percorso, body, tipo) => fetch(`http://localhost:${PORTA}/api${percorso}`, { method: 'POST', body, headers: { 'content-type': tipo, ...(cookie ? { cookie: 'jg_sessione=' + cookie } : {}) } }).then(x => x.status, () => 'chiusa');
+  const accesso = n => JSON.stringify({ email: 'a@esempio.it', password: 'x'.repeat(n) });
+  assert.equal(await manda(null, '/auth/accedi', accesso(20), 'application/json'), 401);
+  assert.ok([413, 'chiusa'].includes(await manda(null, '/auth/accedi', accesso(200_000), 'application/json')));
+  assert.equal(await manda(cookie.membro, '/organizzazioni/alfa/loghi', Buffer.concat([PNG, Buffer.alloc(200_000)]), 'application/octet-stream'), 200);
+});

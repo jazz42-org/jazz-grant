@@ -78,7 +78,7 @@ export function emailNellaBusta(s) {
   return null;
 }
 const testi = l => [l].flat().filter(Boolean).map(x => x.text).join(', ');
-const OPZ = { skipImageLinks: true, skipTextToHtml: true };
+const OPZ = { skipImageLinks: true, skipTextToHtml: true, skipHtmlToText: true }; // il testo dall'HTML lo ricava leggiMessaggio, come per Gmail
 // Dall'email del server alla forma di Gmail, per leggiMessaggio. null: una ricevuta del gestore, non posta da leggere.
 export async function comeGmail(id, sorgente) {
   const busta = await simpleParser(sorgente, OPZ), h = k => busta.headers.get(k);
@@ -98,10 +98,12 @@ export async function comeGmail(id, sorgente) {
     payload: { headers, parts: [...corpo('text/plain', m.text), ...corpo('text/html', m.html), ...allegati] }, _allegati: m.attachments };
 }
 
+// Di un messaggio enorme si leggono solo i primi 50 MB: intestazioni e testo stanno all'inizio, gli allegati si aprono dalla webmail.
+export const MAX_PEC = 50 * 1024 * 1024;
 // id = "uidvalidity:uid": se il server rinumera la cartella, i vecchi codici non prendono un'email diversa.
 async function sorgente(c, id) {
   const [validita, uid] = String(id).split(':');
-  return inCartella(c, 'INBOX', async client => String(client.mailbox.uidValidity) === validita ? (await client.fetchOne(uid, { source: true }, { uid: true }))?.source : null);
+  return inCartella(c, 'INBOX', async client => String(client.mailbox.uidValidity) === validita ? (await client.fetchOne(uid, { source: { maxLength: MAX_PEC } }, { uid: true }))?.source : null);
 }
 const indirizzi = s => (String(s || '').match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi) || []).map(x => x.toLowerCase());
 const indirizziRif = h => (String(h || '').match(/<[^>]+>/g) || []);
@@ -117,7 +119,9 @@ export const PEC = {
   // Un messaggio che non si riesce a leggere si salta, senza fermare il resto della casella; gli errori di rete invece si riprovano al giro dopo.
   scarica: async (c, id) => { const s = await sorgente(c, id); return s ? comeGmail(id, s).catch(e => { console.error('[pec] messaggio illeggibile', c.id, id, e.message); return null; }) : null; },
   allegato: async (c, id, n) => {
-    const s = await sorgente(c, id), a = s && (await comeGmail(id, s))?._allegati[n];
+    const s = await sorgente(c, id);
+    if (s?.length >= MAX_PEC) throw errore(413, 'Messaggio troppo grande: apri l\'allegato dalla webmail della PEC');
+    const a = s && (await comeGmail(id, s))?._allegati[n];
     if (!a) throw new Error('allegato non trovato');
     return a.content;
   },

@@ -196,10 +196,12 @@ export function salvaPreferenze(id, b) {
 // Chi ha spento gli alert email nelle preferenze: il giro delle ricerche salvate li salta.
 export const emailSenzaAlert = () => new Set(tutti("SELECT u.email FROM preferenze p JOIN utenti u ON u.id = p.utente_id WHERE json_extract(p.dati, '$.email_alert') = 0").map(x => x.email));
 
-// --- Registro attività: le ultime 500 voci ---
+// --- Registro attività: le ultime 500 voci di chi è entrato e le ultime 500 senza utente (accessi non riusciti compresi), contate a parte:
+// chi sbaglia l'accesso tante volte non cancella il resto. ---
 export function registra(utente, azione, dettaglio = null) {
   esegui('INSERT INTO registro (quando, chi, azione, dettaglio) VALUES (?, ?, ?, ?)', ora(), utente ? `${utente.nome} (${utente.email})` : null, azione, dettaglio);
-  esegui('DELETE FROM registro WHERE id <= (SELECT id FROM registro ORDER BY id DESC LIMIT 1 OFFSET 500)');
+  const gruppo = `chi IS ${utente ? 'NOT ' : ''}NULL`;
+  esegui(`DELETE FROM registro WHERE ${gruppo} AND id <= (SELECT id FROM registro WHERE ${gruppo} ORDER BY id DESC LIMIT 1 OFFSET 500)`);
 }
 
 export function utenteDaToken(token, adesso = Date.now()) {

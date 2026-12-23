@@ -8,10 +8,12 @@ export function r(metodo, modello, fn) {
 }
 
 // Tetto al corpo: 10 MB per il JSON (le bozze con immagini arrivano a 8 MB), 60 MB per i file (i documenti fino a 50 MB). Contato mentre arriva, non dal content-length.
+// Senza accesso bastano 64 KB (email, password, codici): index.mjs lo scrive in req.tetto.
 const TETTO = { json: 10 * 1024 * 1024, file: 60 * 1024 * 1024 };
+export const TETTO_SENZA_ACCESSO = 64 * 1024;
 export const eJson = req => (req.headers['content-type'] || '').split(';')[0].trim().toLowerCase() === 'application/json';
 export async function corpo(req) {
-  const parti = [], max = eJson(req) ? TETTO.json : TETTO.file;
+  const parti = [], max = req.tetto ?? (eJson(req) ? TETTO.json : TETTO.file);
   let n = 0;
   for await (const p of req) { if ((n += p.length) > max) { req.destroy(); throw new Errore(413, 'Richiesta troppo grande'); } parti.push(p); }
   const buf = Buffer.concat(parti);

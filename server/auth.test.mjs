@@ -77,3 +77,11 @@ test('token di configurazione', () => {
   assert.equal(a.tokenSetupGiusto('segreto-di-prova'), true);
   assert.equal(a.tokenSetupGiusto('altro'), false);
 });
+
+test("registro: tanti accessi sbagliati non cancellano ciò che ha fatto chi è entrato", async () => {
+  const { uno } = await import('./db.mjs');
+  a.registra({ nome: 'Admin', email: 'admin@esempio.it' }, 'Prova che resta');
+  for (let i = 0; i < 520; i++) a.registra(null, 'Accesso non riuscito', i + '@x.it');
+  assert.ok(uno("SELECT 1 FROM registro WHERE azione = 'Prova che resta'"));
+  assert.equal(uno('SELECT count(*) AS n FROM registro WHERE chi IS NULL').n, 500);
+});

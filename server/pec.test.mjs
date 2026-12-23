@@ -28,7 +28,7 @@ class Finto {
   async logout() { this.usable = false; }
   async getMailboxLock(p) { this.mailbox = { path: p, uidValidity: 7n }; return { release() {} }; }
   async search(q) { return cartelle[this.mailbox.path].filter(m => !q.to || m.to === q.to).map(m => m.uid); }
-  async fetchOne(uid) { return { source: cartelle.INBOX.find(m => String(m.uid) === String(uid))?.source }; }
+  async fetchOne(uid, q) { return { source: cartelle.INBOX.find(m => String(m.uid) === String(uid))?.source?.subarray(0, q.source.maxLength) }; }
   async list() { return [{ path: 'INBOX', name: 'INBOX' }, { path: 'Posta inviata', name: 'Posta inviata', specialUse: '\\Sent' }, { path: 'Bozze', name: 'Bozze', specialUse: '\\Drafts' }]; }
   async append(p, raw, flags) { appese.push({ p, raw: raw.toString(), flags }); }
   async *fetch(uid) { for (const m of cartelle[this.mailbox.path].filter(m => uid.includes(m.uid))) yield m.f; }
@@ -139,4 +139,13 @@ test("PEC: l'errore di Aruba dice della password per programmi di posta; per un 
   try { await pec.collegaPec({ gestore: 'altro', email: 'ufficio@pec.altro.example', imap_host: 'imap.altro.example', smtp_host: 'smtp.altro.example', password: 'giusta' }, [1]); }
   finally { pec.finti.trasporto = prima; dns.default.lookup = lookup; }
   assert.equal(g.collegamentiDi(1, 'pec').find(c => c.email === 'ufficio@pec.altro.example').dati.pec.smtp.port, 587);
+});
+
+test("PEC solo HTML molto annidata: si legge in fretta; un messaggio enorme non si scarica intero e l'allegato si apre dalla webmail", async () => {
+  const inizio = Date.now(), n = 60_000;
+  const semplice = await pec.comeGmail('7:59', await busta(59, { attachments: [], text: undefined, html: '<p>Siete convocati</p>' })), grezza = await pec.comeGmail('7:60', await busta(60, { attachments: [], text: undefined, html: '<div>'.repeat(n) + 'Siete convocati' + '</div>'.repeat(n) })), m = p.leggiMessaggio(grezza, [PEC_ENTE]);
+  assert.ok(!semplice.payload.parts.some(x => x.mimeType === 'text/plain'), "il testo non lo ricava la libreria");
+  assert.equal(m.testo.trim(), 'Siete convocati'); assert.ok(Date.now() - inizio < 5000);
+  cartelle.INBOX.push({ uid: 61, source: Buffer.alloc(pec.MAX_PEC + 1000, 'a') });
+  await assert.rejects(pec.PEC.allegato(g.collegamentiDi(1, 'pec')[0], '7:61', 0), { stato: 413 });
 });

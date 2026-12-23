@@ -181,7 +181,7 @@ dd .vista__apri { display: block; }
 .vista__testo span { display: block; }
 .chat__modifiche { list-style: none; display: grid; gap: var(--space-xs); margin: var(--space-sm) 0 0; padding: 0; }
 .chat__modifiche li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs) var(--space-md); padding: var(--space-xs) var(--space-sm); border: 1px solid var(--filetto); border-radius: var(--r-md); }
-.chat__modifiche li > span:first-child { flex: 1 1 18rem; min-width: 0; overflow-wrap: anywhere; }
+.chat__modifiche li > span:first-child { flex: 1 1 18rem; min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
 .chat__modifiche-azioni { display: flex; align-items: center; gap: var(--space-sm); }
 
 /* Messaggi di Jazz e note interne */

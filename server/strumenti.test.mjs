@@ -84,3 +84,31 @@ test('il sito si incolla come viene, ma è solo un indirizzo web', () => {
   assert.equal(pulisciSito(' www.associazione.org '), 'https://www.associazione.org/'); assert.equal(pulisciSito(''), null);
   for (const x of ['javascript:alert(1)', 'ciao', 'mailto:a@b.it', 'ftp://x.it']) assert.throws(() => pulisciSito(x), { stato: 400 });
 });
+
+test('dopo aver letto testi di fuori una modifica aspetta la conferma, poi si fa e si annulla', async () => {
+  esegui('UPDATE organizzazioni SET pic = NULL WHERE id = 1');
+  const conferma = (utente, c, n = 0) => rotta(utente, 'POST', `/io/chat/${c.id}/conferma`, { messaggio: c.messaggi.at(-1).id, n });
+  const cambia = A('aggiorna_ente', { ente: 'uno', campi: { pic: '900000009' } });
+  let c = await chiedi(membro, A('cerca_nei_testi', { testo: 'PIC' }), cambia, 'Pronto.');
+  assert.equal(org().pic, null, 'niente scritto'); assert.match(chiesto.at(-1), /da confermare/);
+  const x = c.messaggi[0].modifiche[0]; assert.equal(x.da_confermare, true); assert.equal(x.proposta, undefined); assert.match(x.testo, /900000009/);
+  await assert.rejects(rotta(membro, 'POST', `/io/chat/${c.id}/annulla`, { messaggio: c.messaggi[0].id, n: 0 }), { stato: 404 });
+  await assert.rejects(conferma(lettore, c), { stato: 404 }, 'solo chi ha la chat');
+  c = await conferma(membro, c); assert.equal(org().pic, '900000009'); assert.equal(c.messaggi[0].modifiche[0].da_confermare, undefined);
+  await assert.rejects(conferma(membro, c), { stato: 404 }, 'una volta sola');
+  await rotta(membro, 'POST', `/io/chat/${c.id}/annulla`, { messaggio: c.messaggi[0].id, n: 0 }); assert.equal(org().pic, null);
+  copione = [cambia, 'Pronto.']; // nella stessa chat le risposte di prima contano come testi di fuori
+  c = await rotta(membro, 'POST', '/io/chat/' + c.id, { domanda: 'Prova' }); assert.equal(org().pic, null); assert.equal(c.messaggi[1].modifiche[0].da_confermare, true);
+  esegui("UPDATE utenti SET ruolo = 'lettore' WHERE id = 1");
+  await assert.rejects(conferma({ ...membro, ruolo: 'lettore' }, c), { stato: 409 }, 'valgono i permessi di adesso'); assert.equal(org().pic, null);
+  esegui("UPDATE utenti SET ruolo = 'membro' WHERE id = 1");
+});
+
+test('anche un documento già davanti all\'AI o un allegato fanno aspettare la conferma, e il testo proposto si vede intero', async () => {
+  const lungo = 'We are Uno. '.repeat(80).trim(), scrivi = A('scrivi_pif', { ente: 'uno', chiave: 'presentazione', testo: lungo });
+  copione = [scrivi, 'Pronto.']; let c = await rotta(membro, 'POST', '/io/chat', { domanda: 'Statuto' });
+  assert.equal(c.messaggi[0].modifiche[0].da_confermare, true); assert.ok(c.messaggi[0].modifiche[0].testo.includes(lungo));
+  const f = Number(esegui("INSERT INTO chat_allegati (utente_id, nome, testo, creato) VALUES (1, 'a.txt', 'Testo', 1)").lastInsertRowid);
+  copione = [scrivi, 'Pronto.']; c = await rotta(membro, 'POST', '/io/chat', { domanda: 'Prova', allegati: [f] });
+  assert.equal(c.messaggi[0].modifiche[0].da_confermare, true);
+});

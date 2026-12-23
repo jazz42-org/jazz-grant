@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
-import { r, gestisci, corpo } from './http.mjs';
+import { r, gestisci, corpo, TETTO_SENZA_ACCESSO } from './http.mjs';
 
 const risposta = () => { const x = { stato: 0, testo: '', writableEnded: false }; x.writeHead = s => { x.stato = s; }; x.end = t => { x.testo = t; x.writableEnded = true; }; return x; };
 
@@ -19,4 +19,9 @@ test('il corpo oltre il tetto si ferma con 413', async () => {
   await assert.rejects(corpo(req), e => e.stato === 413);
   const piccolo = Readable.from([Buffer.from('{"a":1}')]); piccolo.headers = { 'content-type': 'application/json' };
   assert.deepEqual(await corpo(piccolo), { a: 1 });
+});
+
+test('senza accesso il tetto è quello più basso', async () => {
+  const req = Readable.from([Buffer.alloc(TETTO_SENZA_ACCESSO + 1, 'a')]); Object.assign(req, { headers: { 'content-type': 'application/octet-stream' }, tetto: TETTO_SENZA_ACCESSO });
+  await assert.rejects(corpo(req), e => e.stato === 413);
 });

@@ -92,3 +92,10 @@ test('casella condivisa: ognuno vede e tocca solo la posta dei suoi enti; il let
   const parentesi = await api(admin, 'POST', `/organizzazioni/due/posta/${ids[1]}/invia`, { bozza: 'Ciao [da confermare: data]' });
   assert.equal(parentesi.stato, 409); assert.match(parentesi.d.errore, /parentesi quadre/);
 });
+
+test("email di una casella condivisa: si vedono solo i propri enti tra quelli dove spostarla", async () => {
+  for (const o of [1, 2]) esegui("INSERT INTO collegamenti (org_id, servizio, email) VALUES (?, 'posta', 'comune@x.it')", o);
+  esegui('UPDATE posta SET collegamento_id = (SELECT id FROM collegamenti c WHERE c.org_id = posta.org_id)');
+  const id = uno('SELECT id FROM posta WHERE org_id = 1').id, enti = async chi => (await api(chi, 'GET', '/organizzazioni/uno/posta/' + id)).d.enti.map(o => o.slug);
+  assert.deepEqual(await enti(mara), ['uno']); assert.deepEqual(await enti(admin), ['due', 'uno']);
+});

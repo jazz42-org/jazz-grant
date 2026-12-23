@@ -160,7 +160,7 @@ export async function preparaBozza(id, istruzioni = '', attuale = '') {
   const doc = p.fonte === 'gmail' ? allegabili(org, p.oggetto + ' ' + testo) : [];
   // Se parte una firma, la bozza si ferma al saluto: il nome comparirebbe due volte.
   const cas = p.fonte === 'gmail' && casellePosta().find(x => x.id === p.collegamento_id);
-  const firma = cas && await casella(cas).indirizzi(cas).then(l => firmaPer(p.indirizzo, l), e => console.error('[posta] firme', e.message));
+  const firma = cas && await casella(cas).indirizzi(cas).then(l => firmaPer(p.org_id, p.indirizzo, l), e => console.error('[posta] firme', e.message));
   const altro = uno('SELECT dati FROM collegamenti WHERE id = ?', p.collegamento_id), resto = daJson(altro?.dati, {}).altro;
   const domanda = [
     `<contesto_associazione>\n${oscura(contesto)}\n</contesto_associazione>`,
@@ -208,7 +208,7 @@ export async function messaggio(p, testo, headers, attachments, firma, html) {
 }
 // Mette la bozza nella conversazione giusta di Gmail o di Outlook, con la firma: la casella non la aggiunge da sola. Non la invia.
 export const bozzaInGmail = async (c, p, testo, html) => casella(c).bozza(c, p.thread_id,
-  await messaggio(p, testo, undefined, await leggiAllegati(p), firmaPer(p.indirizzo, await casella(c).indirizzi(c)), html));
+  await messaggio(p, testo, undefined, await leggiAllegati(p), firmaPer(p.org_id, p.indirizzo, await casella(c).indirizzi(c)), html));
 
 // "Approva e invia": parte dalla casella collegata, nella stessa conversazione e con l'indirizzo dell'ente.
 const errore = (stato, msg) => Object.assign(new Error(msg), { stato });
@@ -225,7 +225,7 @@ export async function invia(c, p, testo, chi, html) {
     const m = casella(c), gmail = await m.indirizzi(c);
     if (!m.puoScrivereDa(gmail, p.indirizzo))
       throw errore(409, m === GMAIL ? `Gmail (${c.email}) non può ancora scrivere da ${p.indirizzo}. In Gmail apri Impostazioni, Account, "Invia messaggio come" e aggiungi l'indirizzo.` : `${m.nome} (${c.email}) può rispondere solo da ${c.email}`);
-    await m.invia(c, p.thread_id, await messaggio(p, testo, undefined, await leggiAllegati(p), firmaPer(p.indirizzo, gmail), html));
+    await m.invia(c, p.thread_id, await messaggio(p, testo, undefined, await leggiAllegati(p), firmaPer(p.org_id, p.indirizzo, gmail), html));
     }
     esegui("UPDATE posta SET bozza = ?, bozza_html = ?, stato = 'risposta', risposta_il = ?, risposta_da = ? WHERE id = ?", testo, html || null, new Date().toISOString(), chi, p.id);
   } finally { inPartenza.delete(p.id); }
@@ -243,7 +243,7 @@ export async function rispondiInAutomatico(id) {
   const gmail = c && await m.indirizzi(c);
   if (!c || !m.puoScrivereDa(gmail, p.indirizzo)) return false;
   esegui('UPDATE posta SET auto_il = ? WHERE id = ?', new Date().toISOString(), id); // prima di inviare: in caso di dubbio non si manda due volte
-  const raw = await messaggio(p, p.lingua === linguaCasa() ? cfg.it : cfg.altre || cfg.it, { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' }, undefined, firmaPer(p.indirizzo, gmail));
+  const raw = await messaggio(p, p.lingua === linguaCasa() ? cfg.it : cfg.altre || cfg.it, { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' }, undefined, firmaPer(p.org_id, p.indirizzo, gmail));
   esegui('UPDATE posta SET auto_id = ? WHERE id = ?', await m.invia(c, p.thread_id, raw), id);
   return true;
 }

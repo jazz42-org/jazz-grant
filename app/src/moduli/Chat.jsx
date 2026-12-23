@@ -30,7 +30,7 @@ function Detta({ onTesto, onErrore, spento }) {
 }
 
 // I numeri [2] diventano link al documento, {/posta} un link alla pagina (il server lascia solo pagine di JazzGrant). Il testo resta testo: nessun HTML dall'AI.
-function Risposta({ m, annulla, occupato }) {
+function Risposta({ m, modifica, occupato }) {
   const link = f => `/organizzazioni/${f.slug}?vista=documenti&doc=${f.id}`;
   const fonti = <ul className="chat__fonti" aria-label="Documenti usati">{m.fonti.map(f => <li key={f.n}><span className="catalogo">{f.n}</span> <Link a={link(f)}>{f.titolo}</Link> <span className="tabella__meta">{f.org}</span></li>)}</ul>;
   return (
@@ -40,9 +40,10 @@ function Risposta({ m, annulla, occupato }) {
         const f = /^\[\d+\]$/.test(t) && m.fonti.find(x => x.n === Number(t.slice(1, -1)));
         return f ? <Link key={i} a={link(f)} aria-label={`Fonte ${f.n}: ${f.titolo}`}>{t}</Link> : t;
       })}</p>
-      {m.modifiche?.length > 0 && <ul className="chat__modifiche" aria-label="Modifiche fatte">{m.modifiche.map((x, n) => <li key={n}><span>{x.testo}</span>
+      {m.modifiche?.length > 0 && <ul className="chat__modifiche" aria-label={m.modifiche.some(x => x.da_confermare) ? 'Modifiche da confermare' : 'Modifiche fatte'}>{m.modifiche.map((x, n) => <li key={n}><span>{x.testo}</span>
         <span className="chat__modifiche-azioni"><Link a={x.a}>Apri</Link>{x.annullata ? <span className="tag">Annullata</span>
-          : <button type="button" className="btn btn--piccolo" disabled={occupato} aria-label={`Annulla: ${x.testo}`} onClick={() => annulla(m.id, n)}>Annulla</button>}</span></li>)}</ul>}
+          : x.da_confermare ? <button type="button" className="btn btn--piccolo" disabled={occupato} aria-label={`Conferma: ${x.testo}`} onClick={() => modifica('conferma', m.id, n)}>Conferma</button>
+          : <button type="button" className="btn btn--piccolo" disabled={occupato} aria-label={`Annulla: ${x.testo}`} onClick={() => modifica('annulla', m.id, n)}>Annulla</button>}</span></li>)}</ul>}
       {m.fonti.length > 8 ? <details><summary>{m.fonti.length} documenti usati</summary>{fonti}</details> : m.fonti.length > 0 && fonti}
     </div>);
 }
@@ -101,9 +102,9 @@ export default function Chat() {
     } catch (e) { setErrore(e.message); setDomanda(testo); setAllegati(file); } // domanda e file tornano nel campo: niente da rifare
     setInAttesa(null);
   }
-  async function annulla(messaggio, n) {
+  async function modifica(azione, messaggio, n) { // azione: annulla o conferma
     setAnnullo(true); setErrore('');
-    try { await api(`/io/chat/${id}/annulla`, { metodo: 'POST', dati: { messaggio, n } }); chat.ricarica(); elenco.ricarica(); } catch (e) { setErrore(e.message); }
+    try { await api(`/io/chat/${id}/${azione}`, { metodo: 'POST', dati: { messaggio, n } }); chat.ricarica(); elenco.ricarica(); } catch (e) { setErrore(e.message); }
     setAnnullo(false);
   }
   async function elimina(c) {
@@ -136,7 +137,7 @@ export default function Chat() {
         <h1 className={vuota ? 'chat__titolo' : 'visually-hidden'}>{vuota ? 'Cosa vuoi sapere?' : 'Assistente'}</h1>
         {id && chat.errore && <div className="avviso" role="alert"><p>{chat.errore}</p></div>}
         {!vuota && <div className="chat__messaggi" aria-live="polite">
-          {messaggi.map(m => <article key={m.id}><Domanda testo={m.domanda} file={m.allegati} /><Risposta m={m} annulla={annulla} occupato={!!inAttesa || annullo} /></article>)}
+          {messaggi.map(m => <article key={m.id}><Domanda testo={m.domanda} file={m.allegati} /><Risposta m={m} modifica={modifica} occupato={!!inAttesa || annullo} /></article>)}
           {inAttesa && <article><Domanda testo={inAttesa.testo} file={inAttesa.file} /><p className="brain__nota" role="status">Cerco la risposta…</p></article>}
           <span ref={fondo} className="chat__fondo" />
         </div>}

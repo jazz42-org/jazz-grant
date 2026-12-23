@@ -82,8 +82,9 @@ r('PUT', '/api/collegamenti', async ({ req, corpo }) => {
 // Cosa leggere di una casella Gmail o Outlook: tutta (senza spam e pubblicità), oppure solo la posta mandata agli indirizzi di ogni ente.
 r('PATCH', '/api/collegamenti', async ({ req, corpo }) => {
   const b = await corpo(), { righe, tutte } = account(req, { ...b, servizio: ['outlook', 'pec'].includes(b.servizio) ? b.servizio : 'posta' });
+  // vale per ogni scelta: anche gli indirizzi decidono quale posta della casella arriva a chi
+  if (righe.length !== tutte.length) throw new Errore(403, 'Questa casella serve anche organizzazioni che non vedi: lo cambia un amministratore');
   if (b.tutta === true) {
-    if (righe.length !== tutte.length) throw new Errore(403, 'Questa casella serve anche organizzazioni che non vedi: lo cambia un amministratore');
     for (const c of righe) salvaDati(c, { tutta: true, altro: c.org_id === Number(b.altro) && righe.length > 1 });
   } else {
     const puliti = righe.map(c => [c, [...new Set([b.indirizzi?.[c.org_id] || []].flat().map(x => String(x).trim().toLowerCase()).filter(Boolean))]]);

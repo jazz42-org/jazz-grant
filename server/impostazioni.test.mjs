@@ -233,3 +233,9 @@ test('limite ai tentativi di login: resiste al riavvio', async () => {
   await avvia();
   assert.equal((await prova()).stato, 429, 'dopo il riavvio è ancora bloccato');
 });
+
+test('alert: le email di prova hanno un limite per persona', async () => {
+  const prova = () => chiama(`/ricerche/${Q}/prova`, { metodo: 'POST', dati: { email: 'x@esempio.it' }, cookie: admin });
+  for (let i = 0; i < 5; i++) assert.notEqual((await prova()).stato, 429);
+  assert.equal((await prova()).stato, 429);
+});

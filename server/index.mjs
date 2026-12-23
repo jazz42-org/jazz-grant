@@ -3,7 +3,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './db.mjs';
-import { gestisci, r, corpo } from './http.mjs';
+import { gestisci, r, corpo, TETTO_SENZA_ACCESSO } from './http.mjs';
 import { avviaLavori, elencoLavori } from './lavori.mjs';
 import { aiAttiva } from './ai.mjs';
 import crypto from 'node:crypto';
@@ -59,6 +59,7 @@ const servi = async (req, res) => {
   if (req.url.startsWith('/api/')) {
     if (altroSito(req)) { res.writeHead(403, { 'content-type': 'application/json' }); res.end('{"errore":"Richiesta da un altro sito"}'); return; }
     req.utente = utenteDaToken(leggiCookie(req));
+    if (authAttiva() && !req.utente) req.tetto = TETTO_SENZA_ACCESSO;
     const url = new URL(req.url, 'http://x');
     let no;
     try {

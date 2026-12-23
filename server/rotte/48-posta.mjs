@@ -20,12 +20,13 @@ const visibili = req => { const mie = orgDi(req.utente); return tutti('SELECT id
 const chi = req => req.utente?.nome || 'JazzGrant';
 // Tolta dall'archivio o dalle scartate, un'email torna dov'era.
 const RIPRISTINA = "stato = CASE WHEN risposta_il IS NOT NULL THEN 'risposta' WHEN coalesce(bozza, '') != '' THEN 'bozza' ELSE 'nessuna' END";
-const email = (o, id) => {
+const email = (req, o, id) => {
   const p = uno("SELECT * FROM posta WHERE id = ? AND org_id = ? AND stato != 'eliminata'", Number(id) || 0, o.id);
   if (!p) throw new Errore(404, 'Email non trovata');
-  // enti: dove si può spostare, cioè gli altri che usano la stessa casella
+  // enti: dove si può spostare, cioè gli altri che usano la stessa casella, tra quelli che chi chiede vede
+  const suoi = new Set(visibili(req).map(x => x.slug));
   // casella: da quale casella è arrivata (posta = Gmail, outlook)
-  return { ...p, casella: uno('SELECT servizio FROM collegamenti WHERE id = ?', p.collegamento_id)?.servizio || null, allegati: daJson(p.allegati, []), file: fileDi(p), enti: tutti('SELECT o.slug, o.nome FROM collegamenti c JOIN collegamenti x ON x.servizio = c.servizio AND x.email = c.email JOIN organizzazioni o ON o.id = x.org_id WHERE c.id = ? AND o.archiviata = 0 ORDER BY o.nome', p.collegamento_id) };
+  return { ...p, casella: uno('SELECT servizio FROM collegamenti WHERE id = ?', p.collegamento_id)?.servizio || null, allegati: daJson(p.allegati, []), file: fileDi(p), enti: tutti('SELECT o.slug, o.nome FROM collegamenti c JOIN collegamenti x ON x.servizio = c.servizio AND x.email = c.email JOIN organizzazioni o ON o.id = x.org_id WHERE c.id = ? AND o.archiviata = 0 ORDER BY o.nome', p.collegamento_id).filter(x => suoi.has(x.slug)) };
 };
 
 // La bozza che arriva dalla pagina: formattata (html) o solo testo. Il testo si ricava sempre qui dall'html, così i controlli valgono per ciò che parte.
@@ -149,26 +150,26 @@ r('DELETE', '/api/organizzazioni/:id/risposte-tipo/:tid', ({ req, params }) => {
   return { ok: true };
 });
 
-r('GET', '/api/organizzazioni/:id/posta/:pid', ({ req, params }) => email(org(req, params), params.pid));
+r('GET', '/api/organizzazioni/:id/posta/:pid', ({ req, params }) => email(req, org(req, params), params.pid));
 
 r('PATCH', '/api/organizzazioni/:id/posta/:pid', async ({ req, params, corpo }) => {
-  const o = org(req, params), p = email(o, params.pid), b = await corpo();
+  const o = org(req, params), p = email(req, o, params.pid), b = await corpo();
   if (typeof b.bozza === 'string' || typeof b.html === 'string') { const x = bozzaDa(p, b); esegui('UPDATE posta SET bozza = ?, bozza_html = ? WHERE id = ?', x.testo.slice(0, 20_000), x.html, p.id); }
   if (Array.isArray(b.file)) { // gli allegati della risposta: solo documenti di questo ente
     const file = [...new Set(b.file.map(String))].slice(0, 10).map(id => documento(o.id, id)).filter(Boolean).map(d => ({ id: d.id, nome: nomeFile(d) }));
     esegui('UPDATE posta SET file = ? WHERE id = ?', file.length ? json(file) : null, p.id);
     pulisciFile();
   }
-  return email(o, p.id);
+  return email(req, o, p.id);
 });
 
 // Un file dal computer di chi risponde: si allega a questa email e non entra tra i documenti dell'ente.
 r('POST', '/api/organizzazioni/:id/posta/:pid/file', async ({ req, params, query, corpo }) => {
-  const o = org(req, params), p = email(o, params.pid);
+  const o = org(req, params), p = email(req, o, params.pid);
   if (p.fonte !== 'gmail' || ['risposta', 'scartata'].includes(p.stato)) throw new Errore(409, 'A questa email non si può allegare un file');
   if (Number(req.headers['content-length']) > MAX_ALLEGATI) throw new Errore(413, 'Il file supera i 10 MB');
   allegaDalComputer(p, query.nome, await corpo());
-  return email(o, p.id);
+  return email(req, o, p.id);
 });
 
 // Documenti da allegare: si cercano per nome, e si scaricano per controllarli prima di inviare.
@@ -188,55 +189,55 @@ r('GET', '/api/organizzazioni/:id/allegabili/:doc/anteprima', ({ req, params }) 
   return vedi(`d${d.id}-${d.modificato}-${d.dimensione}`, () => bytes(d), d.percorso);
 });
 r('GET', '/api/organizzazioni/:id/posta/:pid/allegati/:n/anteprima', ({ req, params }) => {
-  const p = email(org(req, params), params.pid), n = Number(params.n), nome = p.allegati[n];
+  const p = email(req, org(req, params), params.pid), n = Number(params.n), nome = p.allegati[n];
   if (!nome || p.fonte !== 'gmail') throw new Errore(404, 'Allegato non trovato');
   return vedi(`p${p.id}-${n}`, () => allegatoRicevuto(p, n), nome);
 });
 
 r('POST', '/api/organizzazioni/:id/posta/:pid/bozza', async ({ req, params, corpo }) => {
-  const o = org(req, params), p = email(o, params.pid);
+  const o = org(req, params), p = email(req, o, params.pid);
   if (!aiPostaAttiva()) throw new Errore(503, 'Le bozze partono quando il server ha una chiave AI per la posta');
   const b = await corpo();
   await preparaBozza(p.id, String(b.istruzioni || '').trim() || (b.attuale ? 'Scrivi una risposta diversa.' : 'Prepara comunque una risposta.'), String(b.attuale || '').trim());
-  return email(o, p.id);
+  return email(req, o, p.id);
 });
 
 r('POST', '/api/organizzazioni/:id/posta/:pid/traduci', async ({ req, params }) => {
-  const o = org(req, params), p = email(o, params.pid);
+  const o = org(req, params), p = email(req, o, params.pid);
   if (!aiPostaAttiva()) throw new Errore(503, 'La traduzione parte quando il server ha una chiave AI per la posta');
   await traduciRicevuta(p.id);
-  return email(o, p.id);
+  return email(req, o, p.id);
 });
 
 // La firma con cui parte la risposta: le scelte arrivano dalla casella collegata (Outlook non ne dà: resta quella scritta qui).
-const firmeEmail = async (o, pid) => {
-  const p = email(o, pid);
+const firmeEmail = async (req, o, pid) => {
+  const p = email(req, o, pid);
   if (p.fonte !== 'gmail' || !p.collegamento_id) throw new Errore(409, 'La casella da cui è arrivata questa email non è più collegata');
   const c = collegamento(o.id, p.collegamento_id);
   return { p, gmail: await casella(c).indirizzi(c) };
 };
-r('GET', '/api/organizzazioni/:id/posta/:pid/firma', async ({ req, params }) => { const { p, gmail } = await firmeEmail(org(req, params), params.pid); return firmeDi(p.indirizzo, gmail); });
+r('GET', '/api/organizzazioni/:id/posta/:pid/firma', async ({ req, params }) => { const { p, gmail } = await firmeEmail(req, org(req, params), params.pid); return firmeDi(p.org_id, p.indirizzo, gmail); });
 r('PUT', '/api/organizzazioni/:id/posta/:pid/firma', async ({ req, params, corpo }) => {
-  const b = await corpo(), { p, gmail } = await firmeEmail(org(req, params), params.pid);
-  scegliFirma(p.indirizzo, gmail, b);
-  return firmeDi(p.indirizzo, gmail);
+  const b = await corpo(), { p, gmail } = await firmeEmail(req, org(req, params), params.pid);
+  scegliFirma(p.org_id, p.indirizzo, gmail, b);
+  return firmeDi(p.org_id, p.indirizzo, gmail);
 });
 
 r('POST', '/api/organizzazioni/:id/posta/:pid/gmail', async ({ req, params, corpo }) => {
-  const o = org(req, params), p = email(o, params.pid), x = bozzaDa(p, await corpo()), testo = x.testo.trim();
+  const o = org(req, params), p = email(req, o, params.pid), x = bozzaDa(p, await corpo()), testo = x.testo.trim();
   if (!testo) throw new Errore(400, 'La bozza è vuota');
   if (!p.collegamento_id) throw new Errore(409, 'La casella da cui è arrivata questa email non è più collegata');
   await bozzaInGmail(collegamento(o.id, p.collegamento_id), p, testo, x.html);
   esegui("UPDATE posta SET bozza = ?, bozza_html = ?, stato = 'in-gmail' WHERE id = ?", testo, x.html, p.id);
-  return email(o, p.id);
+  return email(req, o, p.id);
 });
 
 r('POST', '/api/organizzazioni/:id/posta/:pid/invia', async ({ req, params, corpo }) => {
-  const o = org(req, params), p = email(o, params.pid), x = bozzaDa(p, await corpo()), testo = x.testo.trim();
+  const o = org(req, params), p = email(req, o, params.pid), x = bozzaDa(p, await corpo()), testo = x.testo.trim();
   if (!testo) throw new Errore(400, 'La risposta è vuota');
   if (/\[[^\]]*\p{L}{3,}[^\]]*\]/u.test(testo)) throw new Errore(409, 'Ci sono ancora parti tra parentesi quadre: completale o toglile, poi invia');
   if (p.fonte === 'gmail' && !p.collegamento_id) throw new Errore(409, 'La casella da cui è arrivata questa email non è più collegata');
   await invia(p.fonte === 'gmail' ? collegamento(o.id, p.collegamento_id) : null, p, testo, chi(req), x.html);
   registra(req.utente, 'Email inviata', `${o.nome}: risposta a ${p.rispondi_a}`);
-  return email(o, p.id);
+  return email(req, o, p.id);
 });

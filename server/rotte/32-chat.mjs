@@ -44,8 +44,11 @@ const mia = (req, id) => {
   return c;
 };
 const leggi = c => ({ id: c.id, titolo: c.titolo, org: c.org_id ? uno('SELECT nome FROM organizzazioni WHERE id = ?', c.org_id).nome : null,
-  messaggi: tutti('SELECT id, domanda, risposta, fonti, quando, modifiche FROM chat_messaggi WHERE chat_id = ? ORDER BY id', c.id).map(m => ({ ...m, fonti: daJson(m.fonti, []), modifiche: daJson(m.modifiche, []).map(({ annulla, ...x }) => x), allegati: tutti('SELECT id, nome FROM chat_allegati WHERE chat_id = ? AND messaggio_id = ? ORDER BY id', c.id, m.id) })) });
+  messaggi: tutti('SELECT id, domanda, risposta, fonti, quando, modifiche FROM chat_messaggi WHERE chat_id = ? ORDER BY id', c.id).map(m => ({ ...m, fonti: daJson(m.fonti, []), modifiche: daJson(m.modifiche, []).map(({ annulla, proposta, ...x }) => (proposta ? { ...x, da_confermare: true } : x)), allegati: tutti('SELECT id, nome FROM chat_allegati WHERE chat_id = ? AND messaggio_id = ? ORDER BY id', c.id, m.id) })) });
 const scambi = l => l.map(s => `Domanda: ${s.domanda}\nRisposta: ${s.risposta.replace(/ ?\[\d+\]/g, '')}`).join('\n\n');
+
+// Gli enti di una chat: uno, o tutti quelli che chi scrive può vedere.
+const entiChat = (req, orgId) => { const mie = orgDi(req.utente); return orgId ? [orgId] : tutti('SELECT id FROM organizzazioni WHERE archiviata = 0').map(o => o.id).filter(id => !mie || mie.includes(id)); };
 
 // Si salva solo quando la risposta c'è: un errore dell'AI non lascia domande a metà.
 async function rispondi(req, orgId, { domanda, modello, allegati }, storia, c = null) {
@@ -54,15 +57,14 @@ async function rispondi(req, orgId, { domanda, modello, allegati }, storia, c = 
   if (domanda.length > 2000) throw new Errore(400, 'La domanda è troppo lunga: massimo 2000 caratteri');
   if (!aiAttiva()) throw new Errore(503, "L'AI non è attiva su questa installazione");
   if (modello && !modelli().some(m => m.id === modello)) throw new Errore(400, 'Questo modello non è tra quelli disponibili');
-  const mie = orgDi(req.utente);
-  const ids = orgId ? [orgId] : tutti('SELECT id FROM organizzazioni WHERE archiviata = 0').map(o => o.id).filter(id => !mie || mie.includes(id));
+  const ids = entiChat(req, orgId);
   if (!ids.length) throw new Errore(403, "Nessuna organizzazione assegnata: chiedila all'amministratore");
   const nuovi = allegatiNuovi(req, allegati);
   const m = materiale(ids, domanda, storia.at(-1)?.domanda, EFFICIENZA[efficienza()].cerca);
   // Il riassunto della parte vecchia e gli scambi dopo. Il tetto serve se il riassunto non è riuscito.
   const prima = [c?.riassunto && 'Riassunto di ciò che è stato detto prima: ' + c.riassunto, scambi(storia.filter(s => s.id > (c?.riassunto_fino || 0)).slice(-8)).slice(-20_000)].filter(Boolean).join('\n\n');
   const file = testoAllegati(nuovi, c ? tutti('SELECT nome, testo FROM chat_allegati WHERE chat_id = ? ORDER BY id', c.id) : [], domanda);
-  const mani = strumenti(req, ids, m.doc), fatto = [];
+  const mani = strumenti(req, ids, m.doc, Boolean(m.doc.length || file || storia.length)), fatto = []; // le risposte di prima possono riportare testi di fuori
   const base = `${situazione(ids, { posta: req.utente?.ruolo !== 'lettore' })}\n\n${m.testo}\n\n${file}${prima ? `<conversazione_finora>\n${prima}\n</conversazione_finora>\n\n` : ''}Oggi è ${oggi()}.\nDomanda: ${domanda}`;
   let grezza = '';
   for (let giro = 0; giro <= GIRI; giro++) {
@@ -71,7 +73,7 @@ async function rispondi(req, orgId, { domanda, modello, allegati }, storia, c = 
     catch (e) { // ciò che è già cambiato si deve vedere
       if (!mani.modifiche.length) throw e;
       console.error('[chat]', e.message);
-      grezza = 'Ho fatto le modifiche elencate qui sotto, poi l\'AI si è fermata: controlla se manca qualcosa.';
+      grezza = mani.modifiche.some(x => x.proposta) ? 'Qui sotto ci sono le modifiche, alcune da confermare; poi l\'AI si è fermata: controlla se manca qualcosa.' : 'Ho fatto le modifiche elencate qui sotto, poi l\'AI si è fermata: controlla se manca qualcosa.';
       break;
     }
     const azioni = azioniIn(grezza).slice(0, 8);
@@ -79,7 +81,7 @@ async function rispondi(req, orgId, { domanda, modello, allegati }, storia, c = 
     for (const a of azioni) fatto.push(`AZIONE ${JSON.stringify(a)}\n${await mani.usa(a)}`);
   }
   grezza = grezza.split('\n').filter(r => !/^[-*`\s]*AZIONE\s*\{/.test(r)).join('\n');
-  if (!grezza.trim() && fatto.length) grezza = mani.modifiche.length ? 'Fatto: le modifiche sono qui sotto.' : 'Non sono arrivato a una risposta: prova a chiedere una cosa più precisa.';
+  if (!grezza.trim() && fatto.length) grezza = mani.modifiche.some(x => x.proposta) ? 'Le modifiche sono qui sotto: conferma quelle che vuoi.' : mani.modifiche.length ? 'Fatto: le modifiche sono qui sotto.' : 'Non sono arrivato a una risposta: prova a chiedere una cosa più precisa.';
   const risposta = pulisciCollegamenti(grezza).replace(/ ?\[(fatti|guida|situazione|scadenze|allegat[oi])\b[^\]\n]*\]/gi, '').replace(/\*\*/g, '').replace(/\[(\d+(?:\s*,\s*\d+)+)\]/g, (_, l) => l.split(',').map(n => `[${n.trim()}]`).join(''))
     .replace(/ ?\[(\d+)\]/g, (t, n) => (m.doc[n - 1] ? t : '')).trim(); // un numero inventato si toglie
   if (!risposta) throw new Errore(502, "L'AI non ha risposto: riprova");
@@ -166,11 +168,23 @@ r('POST', '/api/io/chat/:cid', async ({ req, params, corpo }) => {
 r('POST', '/api/io/chat/:cid/annulla', async ({ req, params, corpo }) => {
   const c = mia(req, params.cid), b = await corpo(), m = uno('SELECT id, modifiche FROM chat_messaggi WHERE id = ? AND chat_id = ?', Number(b.messaggio) || 0, c.id);
   const lista = daJson(m?.modifiche, []), x = lista[Number(b.n)];
-  if (!x || x.annullata) throw new Errore(404, 'Questa modifica non si può più annullare');
+  if (!x?.annulla || x.annullata) throw new Errore(404, 'Questa modifica non si può più annullare');
   await annulla(req, x.annulla);
   x.annullata = true;
   esegui('UPDATE chat_messaggi SET modifiche = ? WHERE id = ?', json(lista), m.id);
   registra(req.utente, 'Modifica dell\'assistente annullata', x.testo.slice(0, 200));
+  return leggi(c);
+});
+// Una modifica proposta dopo aver letto testi di fuori si fa solo qui, con i permessi e i dati di adesso.
+r('POST', '/api/io/chat/:cid/conferma', async ({ req, params, corpo }) => {
+  const c = mia(req, params.cid), b = await corpo(), n = Number(b.n);
+  const lista = () => daJson(uno('SELECT modifiche FROM chat_messaggi WHERE id = ? AND chat_id = ?', Number(b.messaggio) || 0, c.id)?.modifiche, []);
+  const x = lista()[n];
+  if (!x?.proposta) throw new Errore(404, 'Questa modifica non è da confermare');
+  const mani = strumenti(req, entiChat(req, c.org_id), []), esito = await mani.usa(x.proposta);
+  if (!mani.modifiche.length) throw new Errore(409, esito.replace(/^\w+: non riuscito\. /, ''));
+  const nuova = lista(); nuova[n] = mani.modifiche[0];
+  esegui('UPDATE chat_messaggi SET modifiche = ? WHERE id = ?', json(nuova), Number(b.messaggio));
   return leggi(c);
 });
 r('DELETE', '/api/io/chat/:cid', ({ req, params }) => { esegui('DELETE FROM chat WHERE id = ?', mia(req, params.cid).id); return { ok: true }; });

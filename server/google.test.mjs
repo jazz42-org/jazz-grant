@@ -146,19 +146,19 @@ test("posta: si invia solo approvando, una volta, e solo se Gmail può scrivere 
 test("firma: quella dell'indirizzo che risponde, mai quella di un altro; si cambia, si scrive o si toglie", async () => {
   const f = await import('./firme.mjs'), c = g.collegamentiDi(1, 'posta')[0], e = uno('SELECT * FROM posta');
   const gmail = [{ sendAsEmail: 'A@esempio.it', isPrimary: true, signature: '<b>Ada</b> &amp; C' }, { sendAsEmail: 'info@uno.it', verificationStatus: 'accepted', signature: '<div><br></div>' }];
-  assert.equal(f.firmaPer('info@uno.it', gmail), null, 'firma vuota in Gmail: non si prende quella di un altro');
-  assert.equal(f.firmaPer('a@esempio.it', gmail).html, '<b>Ada</b> &amp; C');
-  assert.throws(() => f.scegliFirma('info@uno.it', gmail, { scelta: 'gmail:x@y.it' }), /non c'è più/);
-  assert.throws(() => f.scegliFirma('info@uno.it', gmail, { scelta: 'mia', testo: ' ' }), /Scrivi la firma/);
-  f.scegliFirma('info@uno.it', gmail, { scelta: 'gmail:a@esempio.it' }); assert.equal(f.firmaPer('info@uno.it', gmail).testo, 'Ada & C');
-  f.scegliFirma('info@uno.it', gmail, { scelta: 'mia', testo: 'Uno <ente>\nNapoli' });
+  assert.equal(f.firmaPer(1, 'info@uno.it', gmail), null, 'firma vuota in Gmail: non si prende quella di un altro');
+  assert.equal(f.firmaPer(1, 'a@esempio.it', gmail).html, '<b>Ada</b> &amp; C');
+  assert.throws(() => f.scegliFirma(1, 'info@uno.it', gmail, { scelta: 'gmail:x@y.it' }), /non c'è più/);
+  assert.throws(() => f.scegliFirma(1, 'info@uno.it', gmail, { scelta: 'mia', testo: ' ' }), /Scrivi la firma/);
+  f.scegliFirma(1, 'info@uno.it', gmail, { scelta: 'gmail:a@esempio.it' }); assert.equal(f.firmaPer(1, 'info@uno.it', gmail).testo, 'Ada & C');
+  f.scegliFirma(1, 'info@uno.it', gmail, { scelta: 'mia', testo: 'Uno <ente>\nNapoli' });
   const prima = alias; alias = gmail;
   esegui("UPDATE posta SET stato = 'bozza' WHERE id = ?", e.id); await p.invia(c, e, 'Dear <Jane>', 'Io');
   const raw = Buffer.from(chieste.filter(x => x.url.endsWith('/send')).at(-1).corpo.raw, 'base64url').toString();
   assert.match(raw, /multipart\/alternative/); assert.match(raw, /Dear <Jane>\r?\n\r?\nUno <ente>/); assert.match(raw, /Dear &lt;Jane&gt;/); assert.match(raw, /gmail_signature[^]*Uno &lt;ente&gt;/);
-  f.scegliFirma('info@uno.it', gmail, { scelta: 'nessuna' }); assert.equal(f.firmaPer('info@uno.it', gmail), null);
-  assert.equal(f.firmeDi('info@uno.it', gmail).testo, 'Uno <ente>\nNapoli', 'la firma scritta resta per dopo');
-  alias = prima; esegui('DELETE FROM posta_firme'); esegui("UPDATE posta SET bozza = 'Dear Jane' WHERE id = ?", e.id);
+  f.scegliFirma(1, 'info@uno.it', gmail, { scelta: 'nessuna' }); assert.equal(f.firmaPer(1, 'info@uno.it', gmail), null);
+  assert.equal(f.firmeDi(1, 'info@uno.it', gmail).testo, 'Uno <ente>\nNapoli', 'la firma scritta resta per dopo');
+  alias = prima; esegui('DELETE FROM posta_firme_ente'); esegui("UPDATE posta SET bozza = 'Dear Jane' WHERE id = ?", e.id);
 });
 
 test("posta: risposte tipo e messaggi precedenti all'AI; spam scartato, tranne chi ha già scritto; risposte da Gmail riconosciute", async () => {
@@ -362,6 +362,9 @@ test('un account per più enti: si estende e si toglie; un membro tocca solo i s
   assert.equal((await chiama(membro, 'GET', '/collegamenti/collega/posta?enti=1,2')).stato, 400);
   assert.match((await chiama(membro, 'GET', '/collegamenti/collega/posta?enti=1')).dove, /^https:\/\/accounts\.google\.com/);
   assert.equal((await chiama(membro, 'PATCH', '/collegamenti', { email: b.email, tutta: true })).stato, 403);
+  const dati = () => JSON.stringify(g.collegamentiTutti('posta').filter(c => c.email === b.email).map(c => c.dati)), prima = dati();
+  assert.equal((await chiama(membro, 'PATCH', '/collegamenti', { email: b.email, indirizzi: { 1: ['due@esempio.it'] } })).stato, 403, 'neanche solo certi indirizzi, se la casella serve enti che non vede');
+  assert.equal(dati(), prima);
   assert.equal((await chiama(membro, 'PUT', '/collegamenti', { ...b, enti: [] })).stato, 200); assert.deepEqual(enti(), [2], "l'altro ente resta collegato");
   assert.equal((await chiama(capo, 'PUT', '/collegamenti', { ...b, enti: [1, 2] })).stato, 200); assert.deepEqual(enti().sort(), [1, 2]);
   assert.ok(g.collegamentiTutti('posta').filter(c => c.email === b.email).every(c => c.dati.tutta));
@@ -419,7 +422,7 @@ test('resta connesso: 30 giorni; senza, cookie che finisce col browser e 12 ore 
 test('risposta formattata: parte con formattazione, immagini nel testo e file dal computer', async () => {
   const { pulisciHtml, testoDi } = await import('./html-email.mjs'), a = await import('./allegati-posta.mjs'), c = g.collegamentiDi(1, 'posta')[0];
   alias = [{ sendAsEmail: 'info@uno.it', verificationStatus: 'accepted', signature: '<i>Uno</i>' }];
-  esegui("DELETE FROM posta_firme"); esegui("UPDATE posta SET stato = 'bozza', file = NULL WHERE id = (SELECT min(id) FROM posta)");
+  esegui("DELETE FROM posta_firme_ente"); esegui("UPDATE posta SET stato = 'bozza', file = NULL WHERE id = (SELECT min(id) FROM posta)");
   const e = () => uno('SELECT * FROM posta ORDER BY id LIMIT 1');
   a.allegaDalComputer(e(), 'cartella/nota.txt', Buffer.from('ciao dal computer')); a.allegaDalComputer(e(), 'via.txt', Buffer.from('x'));
   const [nota] = a.fileDi(e()); assert.match(nota.id, /^c\d+$/);

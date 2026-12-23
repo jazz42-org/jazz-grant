@@ -8,7 +8,7 @@ import { ascoltatoriNuovi, leggiBando, filtriSql, FILTRI_BANDI, COLONNE_ELENCO }
 import { punteggio } from '../alert/matching.mjs';
 import { htmlDigest, oggettoDigest, mandaEmail, emailAttiva } from '../alert/email.mjs';
 import { contestoOrg } from '../brain/contesto.mjs';
-import { emailSenzaAlert } from '../auth.mjs';
+import { emailSenzaAlert, bloccato, segnaFallito } from '../auth.mjs';
 import { messaggioJazz } from '../avvisi.mjs';
 import { L } from '../lingua.mjs';
 
@@ -187,9 +187,12 @@ r('GET', '/api/ricerche/:rid/anteprima', ({ params }) => {
 });
 
 // Prova a un indirizzo: i bandi migliori della ricerca, anche già inviati; non segna nulla.
-r('POST', '/api/ricerche/:rid/prova', async ({ params, corpo }) => {
+r('POST', '/api/ricerche/:rid/prova', async ({ req, params, corpo }) => {
   const x = ricercaDa(params.rid), { email } = await corpo();
   if (!EMAIL.test(String(email || '').trim())) throw new Errore(400, 'Scrivi un indirizzo email valido');
+  const chiave = 'prova|' + (req.utente?.id ?? 0); // l'indirizzo è libero: 5 prove ogni 15 minuti, con lo stesso conto dell'accesso
+  if (bloccato(chiave)) throw new Errore(429, 'Troppe email di prova: riprova tra 15 minuti');
+  segnaFallito(chiave);
   const { bandi, html } = digest(x, { ancheInviati: true });
   await mandaEmail({ a: [email.trim()], oggetto: L('[Prova]') + ' ' + oggettoDigest(x, bandi.length), html });
   return { ok: true, bandi: bandi.length };
