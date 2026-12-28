@@ -128,6 +128,8 @@ function Preferenze({ io }) {
           </Stati>
           <label className="imp-spunta"><input type="checkbox" checked={pr.email_scadenze} onChange={e => salva({ email_scadenze: e.target.checked })} /> Ricevo il riepilogo delle scadenze ogni lunedì</label>
           <p className="conta">Il lunedì mattina, le scadenze aperte dei prossimi 30 giorni delle tue organizzazioni. Se non ce ne sono, non arriva nulla.</p>
+          <label className="imp-spunta"><input type="checkbox" checked={pr.inbox_scadenze} onChange={e => salva({ inbox_scadenze: e.target.checked })} /> Ricevo nell'Inbox i messaggi sulle scadenze vicine</label>
+          <p className="conta">Un messaggio di Jazz 7 giorni prima, il giorno prima e il giorno stesso. Le scadenze restano in Scadenze e nel calendario.</p>
         </section>}
         <Esito />
       </>}

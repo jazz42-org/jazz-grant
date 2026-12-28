@@ -1,6 +1,6 @@
 // Messaggi di Jazz: li scrive JazzGrant, non arrivano da fuori. Ognuno ha i suoi, con letto e non letto.
 import { schema, tutti, uno, esegui } from './db.mjs';
-import { authAttiva, orgDi } from './auth.mjs';
+import { authAttiva, orgDi, leggiPreferenze } from './auth.mjs';
 import { L } from './lingua.mjs';
 
 schema(`CREATE TABLE IF NOT EXISTS avvisi (
@@ -18,7 +18,8 @@ export const persone = orgId => (authAttiva()
 // a: id degli utenti; se manca, tutti quelli dell'organizzazione. Uno uguale ancora da leggere non si ripete.
 export function messaggioJazz({ a, org_id = null, tipo, titolo, testo = '', link = null }) {
   for (const id of a || (authAttiva() ? persone(org_id).map(p => p.id) : [0]))
-    if (!uno('SELECT 1 FROM avvisi WHERE utente_id = ? AND titolo = ? AND testo = ? AND link IS ? AND letto IS NULL', id, titolo, testo, link))
+    if (tipo === 'scadenza' && !leggiPreferenze(id).inbox_scadenze) continue; // spento nelle Preferenze
+    else if (!uno('SELECT 1 FROM avvisi WHERE utente_id = ? AND titolo = ? AND testo = ? AND link IS ? AND letto IS NULL', id, titolo, testo, link))
       esegui('INSERT INTO avvisi (utente_id, org_id, tipo, titolo, testo, link, creato) VALUES (?, ?, ?, ?, ?, ?, ?)', id, org_id, tipo, titolo, testo, link, new Date().toISOString());
 }
 

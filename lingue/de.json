@@ -1546,6 +1546,8 @@
   "Ricevi questa email perché sei tra i destinatari della ricerca \"{0}\". Per cambiare frequenza o destinatari:": "Sie erhalten diese E-Mail als Empfänger der Suche „{0}“. Häufigkeit oder Empfänger ändern:",
   "Ricevo gli alert dei bandi delle ricerche salvate": "Benachrichtigungen zu Ausschreibungen aus gespeicherten Suchen senden",
   "Ricevo il riepilogo delle scadenze ogni lunedì": "Jeden Montag die Fristenübersicht senden",
+  "Ricevo nell'Inbox i messaggi sulle scadenze vicine": "Nachrichten zu nahen Fristen in der Inbox anzeigen",
+  "Un messaggio di Jazz 7 giorni prima, il giorno prima e il giorno stesso. Le scadenze restano in Scadenze e nel calendario.": "Eine Nachricht von Jazz 7 Tage vorher, am Vortag und am Tag selbst. Die Fristen bleiben unter Fristen und im Kalender.",
   "Richiesta di collegamento scaduta: riprova da JazzGrant": "Verbindungsanfrage abgelaufen: Versuchen Sie es erneut über JazzGrant",
   "Richiesta non valida": "Ungültige Anfrage",
   "Ricollega": "Neu verbinden",

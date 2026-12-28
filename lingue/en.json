@@ -1546,6 +1546,8 @@
  "Ricevi questa email perché sei tra i destinatari della ricerca \"{0}\". Per cambiare frequenza o destinatari:": "You get this email because you are a recipient of the search \"{0}\". To change frequency or recipients:",
  "Ricevo gli alert dei bandi delle ricerche salvate": "Send me call alerts from saved searches",
  "Ricevo il riepilogo delle scadenze ogni lunedì": "Send me the deadline summary every Monday",
+ "Ricevo nell'Inbox i messaggi sulle scadenze vicine": "Show messages about upcoming deadlines in the Inbox",
+ "Un messaggio di Jazz 7 giorni prima, il giorno prima e il giorno stesso. Le scadenze restano in Scadenze e nel calendario.": "A message from Jazz 7 days before, the day before and on the day. Deadlines stay in Deadlines and in the calendar.",
  "Richiesta di collegamento scaduta: riprova da JazzGrant": "Connection request expired: try again from JazzGrant",
  "Richiesta non valida": "Invalid request",
  "Ricollega": "Reconnect",

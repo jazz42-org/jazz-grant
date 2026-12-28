@@ -181,7 +181,7 @@ export function idOrgValidi(lista) {
 }
 
 // --- Preferenze per utente (0 senza login) ---
-export const PREFERENZE = { tema: null, org_predefinita: null, email_alert: true, email_scadenze: true, primi_passi: true };
+export const PREFERENZE = { tema: null, org_predefinita: null, email_alert: true, email_scadenze: true, inbox_scadenze: true, primi_passi: true };
 export const leggiPreferenze = id => ({ ...PREFERENZE, ...daJson(uno('SELECT dati FROM preferenze WHERE utente_id = ?', id ?? 0)?.dati, {}) });
 export function salvaPreferenze(id, b) {
   const p = leggiPreferenze(id);
@@ -189,6 +189,7 @@ export function salvaPreferenze(id, b) {
   if ('org_predefinita' in b) p.org_predefinita = b.org_predefinita ? Number(b.org_predefinita) : null;
   if ('email_alert' in b) p.email_alert = Boolean(b.email_alert);
   if ('email_scadenze' in b) p.email_scadenze = Boolean(b.email_scadenze);
+  if ('inbox_scadenze' in b) p.inbox_scadenze = Boolean(b.inbox_scadenze);
   if ('primi_passi' in b) p.primi_passi = Boolean(b.primi_passi);
   esegui('INSERT OR REPLACE INTO preferenze (utente_id, dati) VALUES (?, ?)', id ?? 0, json(p));
   return p;

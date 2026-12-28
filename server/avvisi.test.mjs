@@ -9,7 +9,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jg-avvisi-'));
 Object.assign(process.env, { JG_DATI: tmp, JG_DB: path.join(tmp, 'p.db'), JG_LAVORI: 'off', JG_AUTH: 'on', SMTP_HOST: '' });
 const { uno, tutti, esegui, oggi } = await import('./db.mjs');
 const { abbina } = await import('./http.mjs');
-const { negato } = await import('./auth.mjs');
+const { negato, salvaPreferenze } = await import('./auth.mjs');
 const { filtriSql } = await import('./rotte/20-bandi.mjs');
 const { giro } = await import('./rotte/45-alert.mjs');
 const { elimina } = await import('./posta.mjs');
@@ -78,10 +78,12 @@ test('alert: destinatari scelti, vecchi filtri validi, senza email arriva nell\'
 });
 
 test('scadenze anche senza canali e account da ricollegare, un messaggio per volta', async () => {
+  salvaPreferenze(1, { inbox_scadenze: false });
   esegui("INSERT INTO scadenze (org_id, titolo, data) VALUES (1, 'Report', date(?, '+1 day'))", oggi());
   const dieci = new Date(); dieci.setUTCHours(10); await giroScadenze(dieci); await giroScadenze(dieci);
   const id = esegui("INSERT INTO collegamenti (org_id, servizio, email) VALUES (1, 'drive', 'a@x.it')").lastInsertRowid, c = uno('SELECT * FROM collegamenti WHERE id = ?', id);
   segnaErrore(c, 'Google non risponde'); segnaErrore(c, 'Collegamento scaduto o revocato: ricollega'); segnaErrore(c, 'Collegamento scaduto o revocato: ricollega');
   const l = await messaggi(2);
   assert.equal(l.filter(x => x.tipo === 'scadenza').length, 1); assert.equal(l.filter(x => x.tipo === 'collegamento').length, 1);
+  assert.equal((await messaggi(1)).filter(x => x.tipo === 'scadenza').length, 0, 'spento nelle Preferenze: nessun messaggio');
 });
