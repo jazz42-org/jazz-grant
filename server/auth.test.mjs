@@ -104,6 +104,15 @@ test("l'IP di chi chiama: X-Forwarded-For vale solo se arriva da un proxy", () =
   } finally { delete process.env.JG_PROXY; process.argv.splice(process.argv.lastIndexOf('--produzione'), 1); }
 });
 
+test('cookie Secure con JG_URL in https o dietro un proxy https, non in http', () => {
+  const req = { headers: {} }, prima = process.env.JG_URL;
+  try {
+    process.env.JG_URL = 'http://localhost:5190'; assert.doesNotMatch(a.cookieSessione(req, 'x'), /Secure/);
+    assert.match(a.cookieSessione({ headers: { 'x-forwarded-proto': 'https' } }, 'x'), /; Secure/);
+    process.env.JG_URL = 'https://esempio.it'; assert.match(a.cookieSessione(req, 'x'), /; Secure/);
+  } finally { if (prima === undefined) delete process.env.JG_URL; else process.env.JG_URL = prima; }
+});
+
 test('token di configurazione', () => {
   delete process.env.JG_SETUP_TOKEN;
   assert.throws(() => a.tokenSetupGiusto('x'), /JG_SETUP_TOKEN/);

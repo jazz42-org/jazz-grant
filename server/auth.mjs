@@ -217,7 +217,8 @@ export function leggiCookie(req) {
   const m = (req.headers.cookie || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
   return m ? m[1] : null;
 }
-const https = req => (req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https';
+export const sitoHttps = () => /^https:/i.test(process.env.JG_URL || '');
+const https = req => sitoHttps() || (req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https';
 export function cookieSessione(req, token, resta = true) {
   const base = `${COOKIE}=${token || ''}; Path=/; HttpOnly; SameSite=Lax${https(req) ? '; Secure' : ''}`;
   if (!token) return `${base}; Max-Age=0`;

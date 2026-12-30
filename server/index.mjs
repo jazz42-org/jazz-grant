@@ -8,7 +8,7 @@ import { avviaLavori, elencoLavori } from './lavori.mjs';
 import { aiAttiva } from './ai.mjs';
 import crypto from 'node:crypto';
 import { eJson } from './http.mjs';
-import { authAttiva, negato, leggiCookie, utenteDaToken, ciSonoUtenti } from './auth.mjs';
+import { authAttiva, negato, leggiCookie, utenteDaToken, sitoHttps, ciSonoUtenti } from './auth.mjs';
 
 // .env senza dipendenze
 const envFile = path.join(ROOT, '.env');
@@ -56,6 +56,7 @@ const servi = async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('X-Frame-Options', 'DENY');
+  if (produzione && sitoHttps()) res.setHeader('Strict-Transport-Security', 'max-age=31536000'); // solo questo dominio, sottodomini esclusi
   if (req.url.startsWith('/api/')) {
     if (altroSito(req)) { res.writeHead(403, { 'content-type': 'application/json' }); res.end('{"errore":"Richiesta da un altro sito"}'); return; }
     req.utente = utenteDaToken(leggiCookie(req));

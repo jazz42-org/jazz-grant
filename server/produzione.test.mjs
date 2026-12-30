@@ -43,6 +43,12 @@ test("l'accesso conta gli errori per IP, qualunque email si provi", async () => 
   assert.equal((await prova('altra@esempio.it', '203.0.113.2')).stato, 401);
 });
 
+test('con JG_URL in https il cookie è Secure e il browser resta in https', async () => {
+  const r = await chiama('/api/auth/esci', {});
+  assert.match(r.intestazioni.get('set-cookie'), /; Secure/);
+  assert.equal(r.intestazioni.get('strict-transport-security'), 'max-age=31536000');
+});
+
 test('il giro a mano di un alert ha un limite, e il nome una lunghezza massima', async () => {
   const r = await chiama('/api/auth/primo-admin', { token: 'codice-di-prova', email: 'admin@esempio.it', nome: 'Admin', password: PW });
   assert.equal(r.stato, 200);
