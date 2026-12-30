@@ -240,7 +240,7 @@ r('GET', '/api/progetti/:id/esporta', ({ params, query, res }) => {
   }
   const corpoHtml = mod.sezioni.map(s => {
     const t = (sezioni[s.chiave]?.testo || '').trim(), lim = limiteDi(p, s);
-    return `<section><h2>${esc(s.titolo_en)}</h2><p class="meta">${t.length} caratteri${lim ? ` su ${lim}` : ''}</p>${t ? t.split(/\n{2,}/).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('') : '<p><em>Sezione vuota</em></p>'}</section>`;
+    return `<section><h2>${esc(s.titolo_en)}</h2><p class="meta">${t.length} caratteri${lim ? ` su ${esc(lim)}` : ''}</p>${t ? t.split(/\n{2,}/).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('') : '<p><em>Sezione vuota</em></p>'}</section>`;
   }).join('');
   invia(res, 200, `<!doctype html><html lang="${p.lingua}"><head><meta charset="utf-8"><title>${esc(testa)}</title>
 <style>body{font:16px/1.6 Georgia,serif;max-width:46rem;margin:3rem auto;padding:0 1.5rem}h1{font-size:1.6rem}h2{font-size:1.15rem;margin-top:2.2rem}.meta{opacity:.65;font-size:.85rem}section{break-inside:avoid-page}</style>

@@ -1,7 +1,9 @@
 // Il valutatore: controlli meccanici (sempre) e punteggio simulato per criterio con l'AI (se c'è la chiave).
 import { calcolaBudget } from './budget.mjs';
 
-export const limiteDi = (progetto, sezione) => progetto.dati?.limiti?.[sezione.chiave] ?? sezione.limite ?? null;
+// Il limite è sempre un numero: quello scelto per il progetto, se è un numero valido, altrimenti quello del modulo.
+const numero = v => (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) && Number.isFinite(Number(v)) && Number(v) >= 0 ? Math.round(Number(v)) : null;
+export const limiteDi = (progetto, sezione) => numero(progetto.dati?.limiti?.[sezione.chiave]) ?? numero(sezione.limite);
 
 // progetto: { azione, dati: { durata, partner: [{ nome, paese }], budget, limiti } }, org: { paese }
 // sezioni: { chiave: { testo } }  ->  { criteri, problemi }
