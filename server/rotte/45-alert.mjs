@@ -135,7 +135,7 @@ r('POST', '/api/organizzazioni/:id/bandi-adatti/:bando/spiega', async ({ params 
 // --- Ricerche salvate ---
 function pulisci(b, parziale = false) {
   const v = {};
-  if (!parziale || 'nome' in b) { if (!String(b.nome || '').trim()) throw new Errore(400, "Dai un nome all'alert"); v.nome = b.nome.trim(); }
+  if (!parziale || 'nome' in b) { if (!String(b.nome || '').trim()) throw new Errore(400, "Dai un nome all'alert"); v.nome = String(b.nome).trim().slice(0, 120); }
   if ('filtri' in b) v.filtri = json(Object.fromEntries(FILTRI.map(k => [k, Array.isArray(b.filtri?.[k]) ? [...new Set(b.filtri[k].map(x => String(x).trim().slice(0, 200)).filter(Boolean))].slice(0, 100) : String(b.filtri?.[k] || '')]).filter(([, v]) => v.length)));
   if ('punteggio_min' in b) { const n = Number(b.punteggio_min); if (!(n >= 0 && n <= 100)) throw new Errore(400, 'Il punteggio minimo va da 0 a 100'); v.punteggio_min = Math.round(n); }
   if ('destinatari' in b) {
@@ -199,4 +199,9 @@ r('POST', '/api/ricerche/:rid/prova', async ({ req, params, corpo }) => {
 });
 
 // Giro a mano (per provare senza aspettare le 8).
-r('POST', '/api/ricerche/:rid/giro', async ({ params }) => ({ esito: await giro(ricercaDa(params.rid)) }));
+r('POST', '/api/ricerche/:rid/giro', async ({ req, params }) => {
+  const x = ricercaDa(params.rid), chiave = 'giro|' + (req.utente?.id ?? 0); // parte posta vera: 5 giri a mano ogni 15 minuti, come per la prova
+  if (bloccato(chiave)) throw new Errore(429, 'Troppe richieste: riprova tra 15 minuti');
+  segnaFallito(chiave);
+  return { esito: await giro(x) };
+});

@@ -35,3 +35,14 @@ test("i file fuori dalla cartella dell'interfaccia non si servono", async () => 
   const testo = await fetch(`http://localhost:${PORTA}/..%2f${path.basename(VICINA)}/riservato.txt`).then(r => r.text()).catch(() => ''); // senza build manca anche index.html
   assert.doesNotMatch(testo, /RISERVATO/);
 });
+
+test('il giro a mano di un alert ha un limite, e il nome una lunghezza massima', async () => {
+  const r = await chiama('/api/auth/primo-admin', { token: 'codice-di-prova', email: 'admin@esempio.it', nome: 'Admin', password: PW });
+  assert.equal(r.stato, 200);
+  const cookie = r.intestazioni.get('set-cookie').split(';')[0];
+  const org = (await chiama('/api/organizzazioni', { nome: 'Alfa' }, { cookie })).d;
+  const alert = (await chiama(`/api/organizzazioni/${org.id}/ricerche`, { nome: 'x'.repeat(500) }, { cookie })).d;
+  assert.equal(alert.nome.length, 120);
+  for (let i = 0; i < 5; i++) assert.equal((await chiama(`/api/ricerche/${alert.id}/giro`, {}, { cookie })).stato, 200);
+  assert.equal((await chiama(`/api/ricerche/${alert.id}/giro`, {}, { cookie })).stato, 429);
+});
