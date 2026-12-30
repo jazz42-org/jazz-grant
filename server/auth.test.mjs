@@ -70,6 +70,40 @@ test('limite ai tentativi di login', () => {
   assert.equal(a.bloccato(k, t + 15 * 60e3 + 1), false, 'dopo 15 minuti si riprova');
 });
 
+test('accesso: tetto per IP e per email, senza chiudere fuori chi è già entrato da lì', () => {
+  const t = Date.now() + 36e5;
+  for (let i = 0; i < 30; i++) assert.ok(a.tentativo(`p${i}@esempio.it`, '203.0.113.1', t));
+  assert.equal(a.tentativo('altra@esempio.it', '203.0.113.1', t), null, 'troppi errori dallo stesso IP');
+  assert.ok(a.tentativo('altra@esempio.it', '203.0.113.2', t), 'gli altri IP non c\'entrano');
+
+  a.ricordaAccesso('vittima@esempio.it', '198.51.100.1', t);
+  for (let i = 0; i < 50; i++) assert.ok(a.tentativo('vittima@esempio.it', '192.0.2.' + i, t));
+  assert.equal(a.tentativo('vittima@esempio.it', '192.0.2.200', t), null, 'troppi errori sulla stessa email');
+  for (let i = 0; i < 5; i++) assert.ok(a.tentativo('Vittima@esempio.it', '198.51.100.1', t), 'da dove è già entrata può ancora provare');
+  assert.equal(a.tentativo('vittima@esempio.it', '198.51.100.1', t), null, 'ma sempre cinque volte');
+  assert.ok(a.tentativo('vittima@esempio.it', '192.0.2.200', t + 15 * 60e3 + 1), 'dopo 15 minuti si riprova');
+
+  for (let i = 0; i < 60; i++) a.tentativo('giusta@esempio.it', '203.0.113.9', t).riuscito(); // gli accessi riusciti non consumano i tetti
+});
+
+test("l'IP di chi chiama: X-Forwarded-For vale solo se arriva da un proxy", () => {
+  const ip = (remoteAddress, xff) => a.ipDi({ headers: xff ? { 'x-forwarded-for': xff } : {}, socket: { remoteAddress } });
+  assert.equal(ip('127.0.0.1', '203.0.113.7'), '127.0.0.1', 'in locale non c\'è un proxy');
+  process.argv.push('--produzione');
+  try {
+    for (const proxy of ['::ffff:172.18.0.3', '10.0.1.5', '127.0.0.1', '::1', 'fd00::3']) {
+      assert.equal(ip(proxy, '1.1.1.1, 203.0.113.7'), '203.0.113.7', proxy);
+      assert.equal(ip(proxy, '203.0.113.8'), '203.0.113.8', 'due persone dietro lo stesso proxy restano due');
+    }
+    assert.equal(ip('::ffff:203.0.113.5', '1.1.1.1'), '203.0.113.5', 'da internet l\'intestazione non conta');
+    assert.equal(ip('10.0.1.5'), '10.0.1.5');
+    assert.equal(ip('10.0.1.5', '2001:db8:1:2:aaaa::1'), ip('10.0.1.5', '2001:db8:1:2:bbbb::9'), 'stessa rete IPv6');
+    assert.equal(ip('10.0.1.5', '2001:db8::1'), '2001:db8:0:0');
+    process.env.JG_PROXY = 'off'; assert.equal(ip('10.0.1.5', '1.1.1.1'), '10.0.1.5');
+    process.env.JG_PROXY = 'on'; assert.equal(ip('203.0.113.5', '1.1.1.1'), '1.1.1.1');
+  } finally { delete process.env.JG_PROXY; process.argv.splice(process.argv.lastIndexOf('--produzione'), 1); }
+});
+
 test('token di configurazione', () => {
   delete process.env.JG_SETUP_TOKEN;
   assert.throws(() => a.tokenSetupGiusto('x'), /JG_SETUP_TOKEN/);

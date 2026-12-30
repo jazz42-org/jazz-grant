@@ -1,5 +1,6 @@
 // Accesso multiutente: utenti, sessioni con cookie, inviti monouso. Solo node:crypto, nessuna dipendenza.
 import crypto from 'node:crypto';
+import net from 'node:net';
 import { db, schema, tutti, uno, esegui, json, daJson } from './db.mjs';
 import { supabaseAttivo, accediAccount, creaAccount, cambiaPasswordAccount, idAccount } from './supabase.mjs';
 
@@ -256,20 +257,46 @@ export function tokenSetupGiusto(dato) {
   return crypto.timingSafeEqual(a, b);
 }
 
-// --- Limite ai tentativi di login: 5 sbagliati per email+IP ogni 15 minuti, nel db (resiste ai riavvii) ---
-const FINESTRA = 15 * 60e3, MAX_TENTATIVI = 5;
+// --- Limite ai tentativi di login ogni 15 minuti, nel db (resiste ai riavvii): 5 sbagliati per email+IP, 30 per IP, 50 per email ---
+const FINESTRA = 15 * 60e3, MAX_TENTATIVI = 5, MAX_PER_IP = 30, MAX_PER_EMAIL = 50, RICORDO = 90 * 864e5;
 schema('CREATE TABLE IF NOT EXISTS tentativi_login (chiave TEXT NOT NULL, quando INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS tentativi_login_chiave ON tentativi_login (chiave)');
-export function bloccato(chiave, adesso = Date.now()) {
+export function bloccato(chiave, adesso = Date.now(), max = MAX_TENTATIVI) {
   esegui('DELETE FROM tentativi_login WHERE quando <= ?', adesso - FINESTRA);
-  return uno('SELECT COUNT(*) AS n FROM tentativi_login WHERE chiave = ? AND quando > ?', chiave, adesso - FINESTRA).n >= MAX_TENTATIVI;
+  return uno('SELECT COUNT(*) AS n FROM tentativi_login WHERE chiave = ? AND quando > ?', chiave, adesso - FINESTRA).n >= max;
 }
 export const segnaFallito = (chiave, adesso = Date.now()) => esegui('INSERT INTO tentativi_login (chiave, quando) VALUES (?, ?)', chiave, adesso);
 export const azzeraTentativi = chiave => esegui('DELETE FROM tentativi_login WHERE chiave = ?', chiave);
 
-// Dietro Traefik l'IP vero è l'ultimo aggiunto in X-Forwarded-For; senza proxy, il socket.
+// Da dove una persona è già entrata (solo l'impronta di email+IP, 90 giorni) valgono solo i suoi 5 tentativi:
+// chi sbaglia apposta da altri indirizzi non le chiude l'account.
+schema('CREATE TABLE IF NOT EXISTS accessi_noti (chiave TEXT PRIMARY KEY, quando INTEGER NOT NULL)');
+const coppia = (email, ip) => normaEmail(email) + '|' + ip;
+export function ricordaAccesso(email, ip, adesso = Date.now()) {
+  esegui('DELETE FROM accessi_noti WHERE quando <= ?', adesso - RICORDO);
+  esegui('INSERT OR REPLACE INTO accessi_noti (chiave, quando) VALUES (?, ?)', sha(coppia(email, ip)), adesso);
+}
+// Un tentativo di accesso: si conta prima di controllare la password, e si toglie se non era sbagliato. null = troppi tentativi.
+export function tentativo(email, ip, adesso = Date.now()) {
+  const chiave = coppia(email, ip), noto = uno('SELECT 1 FROM accessi_noti WHERE chiave = ? AND quando > ?', sha(chiave), adesso - RICORDO);
+  const tetti = [[chiave, MAX_TENTATIVI], ...(noto ? [] : [['accesso-ip|' + ip, MAX_PER_IP], ['accesso-email|' + normaEmail(email), MAX_PER_EMAIL]])];
+  if (tetti.some(([k, max]) => bloccato(k, adesso, max))) return null;
+  const righe = tetti.map(([k]) => segnaFallito(k, adesso).lastInsertRowid);
+  return { annulla: () => righe.forEach(id => esegui('DELETE FROM tentativi_login WHERE rowid = ?', id)), riuscito() { this.annulla(); azzeraTentativi(chiave); } };
+}
+
+// L'IP di chi chiama. Dietro un proxy è l'ultimo aggiunto in X-Forwarded-For, che però può scrivere chiunque: vale solo se la connessione
+// arriva da un indirizzo locale o privato (Traefik in Docker, tunnel, stessa macchina). JG_PROXY=on si fida sempre, off mai.
+const PRIVATO = /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1$|f[cd]|fe[89ab])/i;
 export function ipDi(req) {
-  const xff = process.argv.includes('--produzione') ? (req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean) : [];
-  return xff.at(-1) || req.socket?.remoteAddress || '';
+  const socket = (req.socket?.remoteAddress || '').replace(/^::ffff:/i, ''), scelta = process.env.JG_PROXY;
+  const proxy = process.argv.includes('--produzione') && (scelta === 'on' || (scelta !== 'off' && PRIVATO.test(socket)));
+  return rete((proxy && (req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean).at(-1)) || socket);
+}
+// In IPv6 una sola linea ha miliardi di indirizzi: conta la rete (/64).
+function rete(ip) {
+  if (!net.isIPv6(ip)) return ip;
+  const [prima, dopo = ''] = ip.split('::').map(x => x.split(':').filter(Boolean));
+  return [...prima, ...Array(Math.max(0, 8 - prima.length - dopo.length)).fill('0'), ...dopo].slice(0, 4).join(':');
 }
 
 // --- Chi può fare cosa: null = passa, altrimenti [stato, messaggio] ---

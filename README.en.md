@@ -38,7 +38,7 @@ The last line prints the code to create the administrator. Open http://localhost
 ### Putting it online
 
 - **With a domain and HTTPS, no open ports:** create a Cloudflare tunnel (Zero Trust, Networks, Tunnels) pointing to `http://jazzgrant:5190`, put its token in `.env` as `CLOUDFLARE_TUNNEL_TOKEN` along with `JG_URL=https://your-domain`, then run `docker compose --profile tunnel up -d`.
-- **Behind your own proxy** (Traefik, Caddy, nginx): pass `X-Forwarded-Proto` so the session cookie becomes secure, and set `JG_URL` to the public address.
+- **Behind your own proxy** (Traefik, Caddy, nginx): pass `X-Forwarded-Proto` so the session cookie becomes secure, and set `JG_URL` to the public address. If the proxy connects from a public address, add `JG_PROXY=on`, otherwise the login attempt limit sees everyone under the same address.
 - Google (Drive, Gmail, Calendar) needs your own OAuth client: instructions are in Settings, Integrations.
 - Outlook (Outlook.com and Microsoft 365) needs a free app registered in Microsoft Entra: instructions are in the same place.
 - PEC (Italian certified email) connects with address and password in Settings, Connections: Aruba and Legalmail are preset, other providers need the two servers listed in their activation email.

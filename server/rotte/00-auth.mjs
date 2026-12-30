@@ -4,7 +4,7 @@ import { tutti, uno, esegui } from '../db.mjs';
 import {
   authAttiva, ciSonoUtenti, pubblico, creaUtente, accedi, apriSessione, chiudiSessione, chiudiSessioniDi,
   leggiCookie, cookieSessione, creaInvito, invitoValido, accettaInvito, tokenSetupGiusto, bloccato, segnaFallito,
-  azzeraTentativi, ipDi, normaEmail, RUOLI, PASSWORD_MIN, dispositivo, creaReimposta, reimposta, registra, leggiPreferenze, assegnaOrg, idOrgValidi,
+  tentativo, ricordaAccesso, ipDi, normaEmail, RUOLI, PASSWORD_MIN, dispositivo, creaReimposta, reimposta, registra, leggiPreferenze, assegnaOrg, idOrgValidi,
 } from '../auth.mjs';
 import { daJson } from '../db.mjs';
 import { emailAttiva, baseUrl, mandaEmail } from '../alert/email.mjs';
@@ -13,6 +13,7 @@ import { L, linguaCasa, salvaLinguaCasa } from '../lingua.mjs';
 const entra = (req, res, u, azione = 'Accesso', resta = true) => {
   res.setHeader('set-cookie', cookieSessione(req, apriSessione(u.id, Date.now(), dispositivo(req.headers['user-agent']), resta), resta));
   registra(u, azione, dispositivo(req.headers['user-agent']));
+  ricordaAccesso(u.email, ipDi(req));
   return { utente: pubblico(u) };
 };
 const NOMI_RUOLO = { admin: 'amministratore', membro: 'membro', lettore: 'lettore' };
@@ -29,11 +30,12 @@ r('POST', '/api/auth/accedi', async ({ req, res, corpo }) => {
   // campi vuoti: errore chiaro e nessun tentativo contato
   if (!normaEmail(b.email)) throw new Errore(400, "Scrivi l'email");
   if (typeof b.password !== 'string' || !b.password) throw new Errore(400, 'Scrivi la password');
-  const chiave = normaEmail(b.email) + '|' + ipDi(req);
-  if (bloccato(chiave)) throw new Errore(429, 'Troppi tentativi sbagliati: riprova tra 15 minuti');
-  const u = await accedi(b.email, b.password);
-  if (!u) { segnaFallito(chiave); registra(null, 'Accesso non riuscito', normaEmail(b.email).slice(0, 120)); throw new Errore(401, 'Email o password non corrette'); }
-  azzeraTentativi(chiave);
+  const t = tentativo(b.email, ipDi(req));
+  if (!t) throw new Errore(429, 'Troppi tentativi sbagliati: riprova tra 15 minuti');
+  let u;
+  try { u = await accedi(b.email, b.password); } catch (e) { t.annulla(); throw e; } // servizio degli account fermo: non è un tentativo sbagliato
+  if (!u) { registra(null, 'Accesso non riuscito', normaEmail(b.email).slice(0, 120)); throw new Errore(401, 'Email o password non corrette'); }
+  t.riuscito();
   return entra(req, res, u, 'Accesso', b.resta !== false);
 });
 

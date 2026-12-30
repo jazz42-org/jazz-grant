@@ -36,6 +36,13 @@ test("i file fuori dalla cartella dell'interfaccia non si servono", async () => 
   assert.doesNotMatch(testo, /RISERVATO/);
 });
 
+test("l'accesso conta gli errori per IP, qualunque email si provi", async () => {
+  const prova = (email, ip) => chiama('/api/auth/accedi', { email, password: 'sbagliata-sbagliata' }, { 'x-forwarded-for': ip });
+  for (let i = 0; i < 30; i++) assert.equal((await prova(`p${i}@esempio.it`, '203.0.113.1')).stato, 401);
+  assert.equal((await prova('altra@esempio.it', '203.0.113.1')).stato, 429);
+  assert.equal((await prova('altra@esempio.it', '203.0.113.2')).stato, 401);
+});
+
 test('il giro a mano di un alert ha un limite, e il nome una lunghezza massima', async () => {
   const r = await chiama('/api/auth/primo-admin', { token: 'codice-di-prova', email: 'admin@esempio.it', nome: 'Admin', password: PW });
   assert.equal(r.stato, 200);

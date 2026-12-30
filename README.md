@@ -47,7 +47,7 @@ Ogni passo si spunta da solo quando è fatto. Senza AI bandi, partner e scadenze
 ### Metterlo online
 
 - **Con un dominio e HTTPS senza aprire porte:** crea un tunnel su Cloudflare (Zero Trust, Networks, Tunnels) che punti a `http://jazzgrant:5190`, metti il suo token in `.env` come `CLOUDFLARE_TUNNEL_TOKEN` e `JG_URL=https://tuo-dominio`, poi `docker compose --profile tunnel up -d`.
-- **Dietro un proxy che hai già** (Traefik, Caddy, nginx): il proxy deve passare `X-Forwarded-Proto`, così il cookie di sessione diventa sicuro. Imposta `JG_URL` con l'indirizzo pubblico: serve ai link nelle email e al calendario.
+- **Dietro un proxy che hai già** (Traefik, Caddy, nginx): il proxy deve passare `X-Forwarded-Proto`, così il cookie di sessione diventa sicuro. Imposta `JG_URL` con l'indirizzo pubblico: serve ai link nelle email e al calendario. Se il proxy arriva da un indirizzo pubblico aggiungi `JG_PROXY=on`, altrimenti il limite ai tentativi di accesso vede tutti con lo stesso indirizzo.
 - Google (Drive, Gmail, Calendar) chiede un client OAuth tuo: le istruzioni sono in Impostazioni, Integrazioni.
 - Outlook (Outlook.com e Microsoft 365) chiede un'app registrata in Microsoft Entra, gratuita: le istruzioni sono nello stesso posto.
 - La PEC si collega con indirizzo e password, in Impostazioni, Collegamenti: Aruba e Legalmail sono già pronti, per gli altri gestori servono i due server scritti nell'email di attivazione.
