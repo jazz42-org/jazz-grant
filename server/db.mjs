@@ -7,7 +7,7 @@ export const ROOT = path.resolve(import.meta.dirname, '..');
 export const DATI = process.env.JG_DATI || path.join(ROOT, 'dati');
 fs.mkdirSync(DATI, { recursive: true });
 
-export const db = new DatabaseSync(process.env.JG_DB || path.join(DATI, 'jazzgrant.db'));
+export const db = new DatabaseSync(process.env.JG_DB || path.join(DATI, 'jazzgrant.db'), { timeout: 5000 }); // se un altro processo lo sta usando si aspetta, fino a 5 secondi
 db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
 
 export const schema = sql => db.exec(sql);
