@@ -73,7 +73,7 @@ const servi = async (req, res) => {
   }
   if (vite) return vite.middlewares(req, res);
   const p = path.join(DIST, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-  const file = p.startsWith(DIST) && fs.existsSync(p) && fs.statSync(p).isFile() ? p : path.join(DIST, 'index.html');
+  const file = p.startsWith(DIST + path.sep) && fs.existsSync(p) && fs.statSync(p).isFile() ? p : path.join(DIST, 'index.html');
   res.writeHead(200, { 'content-type': tipi[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).on('error', () => res.destroy()).pipe(res); // un file sparito non deve spegnere il server
 };
